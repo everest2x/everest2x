@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -15,7 +16,15 @@
     ["kapcsolat.html", "✉", "Kapcsolat"]
   ];
 
+  // A 2027-es eredmények menüpontja csak 2028. február 1-jétől látható.
+  const results2027Visible = new Date() >= new Date(2028, 1, 1, 0, 0, 0);
+
+  if (results2027Visible) {
+    links.splice(8, 0, ["eredmenyek-2027.html", "↗", "Eredmények-2027"]);
+  }
+
   const currentPage = location.pathname.split("/").pop() || "index.html";
+
   const navLinks = links.map(([href, icon, label]) => {
     const active = href === currentPage;
     return `<a class="nav-link${active ? " active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}><span class="nav-icon">${icon}</span> ${label}</a>`;
@@ -69,6 +78,7 @@
 
   backdrop.addEventListener("click", closeMenu);
   sidebar.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeMenu();
   });
