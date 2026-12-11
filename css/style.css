@@ -96,7 +96,7 @@ button { font: inherit; }
   .hero-content { padding-left: 7vw; }
 }
 @media (max-width: 760px) {
-  body { background-image: url('../appbg.webp'); background-position: center top; background-size: cover; background-attachment: scroll; }
+  body { background-image: url('../appbg.webp'), url('../images/pagebackground.png'); background-position: center top; background-size: cover, cover; background-attachment: scroll; }
   .mobile-header { position: fixed; z-index: 120; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 18px; color: #fff; background: #1d2022f5; box-shadow: 0 3px 15px #0003; }
   .mobile-brand { display: flex; align-items: center; gap: 9px; font: 800 22px 'Barlow Condensed', sans-serif; letter-spacing: 2px; }
   .mobile-brand img { width: 37px; height: 39px; object-fit: contain; }
@@ -113,9 +113,9 @@ button { font: inherit; }
   .sidebar-brand .brand-tagline { display: none; }
   .nav-heading { margin-top: 17px; }
   .main-content { margin-left: 0; padding-top: 64px; }
-  .hero { min-height: min(720px, calc(100svh - 64px)); background-image: linear-gradient(90deg, #0e1215a6, #0e12152e), url('../appbg.webp'); background-position: center center; background-size: cover; }
+  .hero { min-height: min(720px, calc(100svh - 64px)); background-image: linear-gradient(90deg, #0e1215a6, #0e12152e), url('../appbg.webp'), url('../images/pagebackground.png'); background-position: center center; background-size: cover, cover, cover; }
   .hero-content { width: 100%; padding: 72px 27px 82px; }
-  .hero h1 { font-size: clamp(76px, 22vw, 116px); }
+  .hero h1 { font-size: clamp(48px, 15.5vw, 82px); letter-spacing: 0; white-space: nowrap; }
   .hero-subtitle { margin-top: 22px; font-size: 27px; }
   .hero-description { max-width: 330px; font-size: 12px; }
   .primary-button { gap: 13px; padding: 15px 14px; font-size: 9px; letter-spacing: .6px; }
