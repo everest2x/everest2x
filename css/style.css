@@ -138,3 +138,39 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Tartalmi aloldalak – közös Everest2X sablon */
+.content-page { min-height: 100vh; background: #f2f2ef; }
+.page-banner {
+  display: flex; align-items: flex-end; min-height: 260px; padding: 55px clamp(24px, 7vw, 95px);
+  color: #fff; background: linear-gradient(90deg, #101416d9, #10141670), url('../images/pagebackground.png') center 43% / cover no-repeat;
+}
+.page-banner-content { width: min(900px, 100%); }
+.page-banner h1 { margin: 0; font: 900 clamp(48px, 7vw, 88px)/.95 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+.page-banner-content > p:last-child { margin: 15px 0 0; color: #ffffffc9; font: 600 21px 'Barlow Condensed', sans-serif; }
+.content-panel { width: min(980px, calc(100% - 64px)); margin: 0 auto; padding: 58px 0 72px; color: #33383b; font-size: 14px; line-height: 1.85; }
+.content-panel h2 { margin: 0 0 18px; color: #252a2d; font: 800 clamp(32px, 4vw, 44px)/1.08 'Barlow Condensed', sans-serif; }
+.content-panel h3 { margin: 36px 0 13px; padding-left: 14px; border-left: 3px solid var(--orange); color: #292e31; font: 700 27px/1.15 'Barlow Condensed', sans-serif; }
+.content-panel p { margin: 0 0 18px; }
+.content-panel .lead { color: #42494d; font-weight: 600; }
+.content-panel ul { margin: 0 0 23px; padding-left: 24px; }
+.content-panel li { margin: 0 0 11px; padding-left: 4px; }
+.content-panel li::marker { color: var(--orange); }
+.content-panel a:not(.primary-button) { color: #d96517; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.content-panel a:not(.primary-button):hover { color: #a9470c; }
+.content-panel .check-list { list-style: none; padding-left: 0; }
+.content-panel .check-list li { padding-left: 0; }
+.notice-block { margin: 28px 0; padding: 22px 24px; border-left: 4px solid var(--orange); border-radius: 3px; background: #fff4e9; }
+.notice-block p:last-child { margin-bottom: 0; }
+.closing-note { margin-top: 28px !important; padding: 22px 24px; border-radius: 3px; color: #f5f5f3; background: #292e31; font-weight: 600; }
+.content-action { margin-top: 34px; text-align: center; }
+.content-action .primary-button { justify-content: center; }
+@media (max-width: 1024px) {
+  .page-banner { min-height: 220px; padding: 42px 24px 35px; }
+  .page-banner h1 { font-size: clamp(44px, 12vw, 68px); }
+  .page-banner-content > p:last-child { font-size: 19px; }
+  .content-panel { width: calc(100% - 40px); padding: 38px 0 50px; font-size: 13px; line-height: 1.8; }
+  .content-panel h2 { font-size: 34px; }
+  .content-panel h3 { margin-top: 30px; font-size: 25px; }
+  .notice-block, .closing-note { padding: 18px; }
+}
