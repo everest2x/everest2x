@@ -128,6 +128,8 @@
           if(!parsed||Number.isNaN(parsed.getTime())) throw new Error('Az Adatok munkalap M2 cellája üres, vagy nem értelmezhető dátumot tartalmaz.');
           deadline=parsed;
           deadlineLabel.textContent='Szezon vége: '+new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(deadline);
+          status.textContent='';
+          status.classList.remove('error');
           render();
           interval=setInterval(render,1000);
         }catch(error){
