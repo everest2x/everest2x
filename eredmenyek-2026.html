@@ -43,15 +43,15 @@
     </div>
     <article class="content-panel">
       <section class="countdown-wrap" aria-label="Visszaszámláló a szezon végéig">
-        <p class="countdown-subtitle" id="deadline-label">A szezon záró időpontjának lekérése…</p>
+        <p class="countdown-subtitle">A szezon végéig hátralévő idő:</p>
         <div class="countdown-grid" aria-live="off">
           <div class="countdown-unit"><span class="countdown-number" id="days">—</span><span class="countdown-label">Nap</span></div>
           <div class="countdown-unit"><span class="countdown-number" id="hours">—</span><span class="countdown-label">Óra</span></div>
           <div class="countdown-unit"><span class="countdown-number" id="minutes">—</span><span class="countdown-label">Perc</span></div>
           <div class="countdown-unit"><span class="countdown-number" id="seconds">—</span><span class="countdown-label">Másodperc</span></div>
         </div>
-        <h3 class="countdown-heading">idő van hátra a szezon végéig.</h3>
-        <p class="countdown-status" id="countdown-status" role="status">A záró időpont betöltése folyamatban…</p>
+        <p class="countdown-subtitle" id="deadline-label">A szezon záró időpontjának lekérése…</p>
+        <p class="countdown-status" id="countdown-status" role="status"></p>
       </section>
       <div class="results-placeholder">
         <strong>A 2026-os szezon eredményei</strong>
@@ -99,7 +99,7 @@
         const remaining=deadline.getTime()-Date.now();
         if(remaining<=0){
           Object.values(fields).forEach(el=>el.textContent='0');
-          status.textContent='A 2026-os szezon lezárult.';
+          if(interval){clearInterval(interval);interval=null;}
           return;
         }
         let seconds=Math.floor(remaining/1000);
@@ -128,7 +128,6 @@
           if(!parsed||Number.isNaN(parsed.getTime())) throw new Error('Az Adatok munkalap M2 cellája üres, vagy nem értelmezhető dátumot tartalmaz.');
           deadline=parsed;
           deadlineLabel.textContent='Szezon vége: '+new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(deadline);
-          status.textContent='A visszaszámláló automatikusan, másodpercenként frissül.';
           render();
           interval=setInterval(render,1000);
         }catch(error){
