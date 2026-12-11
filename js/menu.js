@@ -17,8 +17,9 @@
   ];
 
   // A 2027-es eredmények menüpontja csak 2028. február 1-jétől látható.
-  const results2027Visible = new Date() >= new Date(2028, 1, 1, 0, 0, 0);
-
+  //const results2027Visible = new Date() >= new Date(2028, 1, 1, 0, 0, 0);
+  const results2027Visible = new Date() >= new Date(2027, 9, 1, 0, 0, 0); // október 1. 00:00:00
+  
   if (results2027Visible) {
     links.splice(8, 0, ["eredmenyek-2027.html", "↗", "Eredmények-2027"]);
   }
