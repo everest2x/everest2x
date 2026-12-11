@@ -55,6 +55,38 @@
     </article>
   </main>
 
+
+  <script>
+    (() => {
+      const frame = document.getElementById('leaderboard-frame');
+      const time = document.getElementById('loaded-at');
+      const reload = document.getElementById('reload-board');
+
+      if (!frame || !time || !reload) return;
+
+      const showTime = () => {
+        const now = new Date();
+        time.textContent = new Intl.DateTimeFormat('hu-HU', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        }).format(now);
+      };
+
+      frame.addEventListener('load', showTime);
+
+      reload.addEventListener('click', () => {
+        time.textContent = 'Frissítés folyamatban…';
+        // Újratöltjük a beágyazott táblázatot; a load esemény állítja be az új időpontot.
+        frame.src = frame.src;
+      });
+    })();
+  </script>
+
   <script src="js/menu.js"></script>
 </body>
 </html>
