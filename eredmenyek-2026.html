@@ -55,7 +55,6 @@
       <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
       <a class="nav-link" href="ranglista.html"><span class="nav-icon">☷</span> Ranglista</a>
       <a class="nav-link active" href="eredmenyek-2026.html" aria-current="page"><span class="nav-icon">↗</span> Eredmények-2026</a>
-      <div class="nav-divider"></div>
       <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
       <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
       <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
@@ -80,7 +79,7 @@
           <div class="countdown-unit"><span class="countdown-number" id="minutes">—</span><span class="countdown-label">Perc</span></div>
           <div class="countdown-unit"><span class="countdown-number" id="seconds">—</span><span class="countdown-label">Másodperc</span></div>
         </div>
-        <h3 class="countdown-heading">idő van hátra a szezon végéig.</h3>
+        <h3 class="countdown-heading">...van hátra a szezon végéig.</h3>
         <p class="countdown-status" id="countdown-status" role="status">A záró időpont betöltése folyamatban…</p>
       </section>
       <div class="results-placeholder">
@@ -167,7 +166,7 @@
           if(!parsed||Number.isNaN(parsed.getTime())) throw new Error('Az Adatok munkalap M2 cellája üres, vagy nem értelmezhető dátumot tartalmaz.');
           deadline=parsed;
           deadlineLabel.textContent='Szezon vége: '+new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(deadline);
-          status.textContent='A visszaszámláló automatikusan, másodpercenként frissül.';
+          status.textContent='';
           render();
           interval=setInterval(render,1000);
         }catch(error){
