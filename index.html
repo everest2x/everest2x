@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Everest2X – Egy év, egy hegy. Te képes vagy rá?">
+  <title>Everest2X – Egy év, egy hegy</title>
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+
+  <header class="mobile-header">
+    <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
+    <a class="sidebar-brand" href="index.html">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X">
+      <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
+      <span class="brand-tagline">Egy év, egy hegy.</span>
+    </a>
+    <div class="nav-heading">FELFEDEZÉS</div>
+    <nav class="main-nav">
+      <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span> Kezdőlap</a>
+      <a class="nav-link" href="turaleiras.html"><span class="nav-icon">⌁</span> Túraleírás</a>
+      <a class="nav-link" href="alkalmazas.html"><span class="nav-icon">▣</span> Alkalmazás letöltése/telepítése</a>
+      <a class="nav-link nav-cta" href="regisztracio.html"><span class="nav-icon">＋</span> Regisztráció</a>
+      <a class="nav-link" href="oklevel.html"><span class="nav-icon">▤</span> Oklevélnyomtatás</a>
+      <a class="nav-link" href="reszidok.html"><span class="nav-icon">◷</span> Pro tipp - részidők</a>
+      <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
+      <a class="nav-link" href="ranglista.html"><span class="nav-icon">☷</span> Ranglista</a>
+      <a class="nav-link" href="eredmenyek-2026.html"><span class="nav-icon">↗</span> Eredmények-2026</a>
+      <div class="nav-divider"></div>
+      <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
+      <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
+      <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="sidebar-season">2027-ES ÉVAD</span>
+      <span class="sidebar-motto">A csúcs nem vár. Indulj el!</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> 2027 · ÚJ ÉVAD</p>
+        <h1 id="hero-title">EVEREST<span>2X</span></h1>
+        <p class="hero-subtitle">Egy év, egy hegy. <strong>Te képes vagy rá?</strong></p>
+        <p class="hero-description">Tűzz ki egy célt, indulj el, és lépj közelebb a saját csúcsodhoz!</p>
+        <a class="primary-button" href="regisztracio.html">JELENTKEZÉS A 2027-ES KIHÍVÁSRA <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span class="note-line"></span> A KIHÍVÁS RÓLAD SZÓL</div>
+      </div>
+      <a class="scroll-cue" href="#felfedezes" aria-label="Tovább a menühöz"><span></span></a>
+    </section>
+
+    <section class="explore-section" id="felfedezes">
+      <div class="section-intro">
+        <p class="eyebrow dark-eyebrow">INDULJ EL</p>
+        <h2>Találd meg a saját utad!</h2>
+        <p>Minden, amire az Everest2X kihíváshoz szükséged lehet.</p>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href="turaleiras.html"><span class="quick-icon">⌁</span><span class="quick-number">01 / ISMERD MEG</span><strong>Túraleírás</strong><span class="quick-arrow">↗</span></a>
+        <a class="quick-card" href="alkalmazas.html"><span class="quick-icon">▣</span><span class="quick-number">02 / KÉSZÜLJ FEL</span><strong>Alkalmazás letöltése</strong><span class="quick-arrow">↗</span></a>
+        <a class="quick-card card-register" href="regisztracio.html"><span class="quick-icon">＋</span><span class="quick-number">03 / CSATLAKOZZ</span><strong>Regisztráció</strong><span class="quick-arrow">↗</span></a>
+        <a class="quick-card" href="ranglista.html"><span class="quick-icon">☷</span><span class="quick-number">04 / KÖVESD</span><strong>Ranglista</strong><span class="quick-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+      <span>© 2027 Everest2X · Egy év, egy hegy.</span>
+      <a href="adatkezeles.html">Adatkezelési tájékoztató</a>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const sidebar = document.querySelector('.sidebar');
+      const backdrop = document.querySelector('.nav-backdrop');
+      const closeMenu = () => {
+        sidebar.classList.remove('is-open');
+        backdrop.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Menü megnyitása');
+        document.body.classList.remove('menu-open');
+      };
+      toggle.addEventListener('click', () => {
+        const opening = !sidebar.classList.contains('is-open');
+        sidebar.classList.toggle('is-open', opening);
+        backdrop.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.setAttribute('aria-label', opening ? 'Menü bezárása' : 'Menü megnyitása');
+        document.body.classList.toggle('menu-open', opening);
+      });
+      backdrop.addEventListener('click', closeMenu);
+      sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
