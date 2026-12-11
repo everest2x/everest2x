@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Az Everest2X kihívás aktuális ranglistája.">
+  <title>Ranglista | Everest2X</title>
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261211-leaderboard1">
+  <style>
+    .leaderboard-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;padding:1rem 1.15rem;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.035)}
+    .leaderboard-meta strong{display:block;color:var(--accent,#f47b20);margin-bottom:.25rem}
+    .leaderboard-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem}
+    .leaderboard-reload{border:0;border-radius:8px;padding:.7rem 1rem;background:var(--accent,#f47b20);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .leaderboard-reload:hover{filter:brightness(1.08)}
+    .leaderboard-frame-wrap{width:100%;height:min(78vh,1100px);min-height:620px;overflow:auto;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#fff}
+    .leaderboard-frame{display:block;width:100%;height:100%;min-height:620px;border:0;background:#fff}
+    .leaderboard-help{margin-top:1rem;color:rgba(255,255,255,.72);font-size:.92rem}
+    @media(max-width:640px){.leaderboard-frame-wrap{height:75vh;min-height:520px}.leaderboard-frame{min-height:520px}.leaderboard-meta{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <header class="mobile-header">
+    <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  </header>
+  <div class="nav-backdrop" hidden></div>
+  <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
+    <a class="sidebar-brand" href="index.html">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X">
+      <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
+      <span class="brand-tagline">Egy év, egy hegy.</span>
+    </a>
+    <div class="nav-heading">FELFEDEZÉS</div>
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Kezdőlap</a>
+      <a class="nav-link" href="turaleiras.html"><span class="nav-icon">⌁</span> Túraleírás</a>
+      <a class="nav-link" href="alkalmazas.html"><span class="nav-icon">▣</span> Alkalmazás letöltése/telepítése<br>Regisztráció</a>
+      <a class="nav-link" href="oklevel.html"><span class="nav-icon">▤</span> Oklevélnyomtatás</a>
+      <a class="nav-link" href="reszidok.html"><span class="nav-icon">◷</span> Pro tipp - részidők</a>
+      <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
+      <a class="nav-link active" href="ranglista.html" aria-current="page"><span class="nav-icon">☷</span> Ranglista</a>
+      <a class="nav-link" href="eredmenyek-2026.html"><span class="nav-icon">↗</span> Eredmények-2026</a>
+      <div class="nav-divider"></div>
+      <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
+      <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
+      <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="sidebar-season">2027-ES ÉVAD</span><span class="sidebar-motto">A csúcs nem vár. Indulj el!</span></div>
+  </aside>
+
+  <main id="main" class="main-content content-page">
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow"><span></span> AZ ÉVAD ÁLLÁSA</p>
+        <h1>RANGLISTA</h1>
+        <p>Kövesd nyomon a kihívás résztvevőinek aktuális teljesítményét!</p>
+      </div>
+    </div>
+    <article class="content-panel">
+      <h2>Az Everest2X aktuális ranglistája</h2>
+      <div class="leaderboard-meta" aria-live="polite">
+        <div>
+          <strong>A ranglista lekérésének időpontja</strong>
+          <span class="leaderboard-time" id="loaded-at">Betöltés folyamatban…</span>
+        </div>
+        <button class="leaderboard-reload" id="reload-board" type="button">Ranglista frissítése</button>
+      </div>
+      <div class="leaderboard-frame-wrap">
+        <iframe
+          class="leaderboard-frame"
+          id="leaderboard-frame"
+          title="Everest2X aktuális ranglista"
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ83X6XKU8fAmu6ERrJ30j2DNoswesxkCaW63iZDwSQ0zCueUUJ7cD_HBsAuHY-1mq5Ge61Xwc9UdjV/pubhtml?gid=2060031040&amp;single=true"
+          loading="eager"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p class="leaderboard-help">Az időpont azt mutatja, mikor kérte le és töltötte be a böngésző a ranglista beágyazott nézetét. Nem a Google Táblázat adatainak utolsó módosítási időpontja.</p>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const toggle=document.querySelector('.menu-toggle');
+      const sidebar=document.querySelector('.sidebar');
+      const backdrop=document.querySelector('.nav-backdrop');
+      if(toggle&&sidebar&&backdrop){
+        const closeMenu=()=>{sidebar.classList.remove('is-open');backdrop.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Menü megnyitása');document.body.classList.remove('menu-open');};
+        toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása');document.body.classList.toggle('menu-open',open);});
+        backdrop.addEventListener('click',closeMenu);
+        sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+      }
+
+      const frame=document.getElementById('leaderboard-frame');
+      const time=document.getElementById('loaded-at');
+      const reload=document.getElementById('reload-board');
+      const showTime=()=>{
+        const now=new Date();
+        time.textContent=new Intl.DateTimeFormat('hu-HU',{
+          year:'numeric',month:'2-digit',day:'2-digit',
+          hour:'2-digit',minute:'2-digit',second:'2-digit',
+          hourCycle:'h23'
+        }).format(now);
+      };
+      frame.addEventListener('load',showTime);
+      reload.addEventListener('click',()=>{
+        time.textContent='Frissítés folyamatban…';
+        frame.src=frame.src;
+      });
+    })();
+  </script>
+</body>
+</html>
