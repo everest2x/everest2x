@@ -7,7 +7,7 @@
   <meta name="description" content="Az Everest2X 2026-os szezonjának eredményei és a szezon végéig hátralévő idő.">
   <title>Eredmények–2026 | Everest2X</title>
   <link rel="icon" href="images/logo/everest2x_logo.png">
-  <link rel="stylesheet" href="css/style.css?v=20261211-results2026-1">
+  <link rel="stylesheet" href="css/style.css?v=20261211-shared-menu">
   <style>
     .countdown-wrap{padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(135deg,rgba(244,123,32,.13),rgba(255,255,255,.035));}
     .countdown-heading{margin:0 0 .45rem;color:var(--accent,#f47b20);font-size:clamp(1.05rem,2vw,1.35rem)}
@@ -31,36 +31,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Ugrás a tartalomra</a>
-  <header class="mobile-header">
-    <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
-      <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
-      <span>EVEREST<span class="brand-x">2X</span></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-  </header>
-  <div class="nav-backdrop" hidden></div>
-  <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
-    <a class="sidebar-brand" href="index.html">
-      <img src="images/logo/everest2x_logo.png" alt="Everest2X">
-      <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
-      <span class="brand-tagline">Egy év, egy hegy.</span>
-    </a>
-    <div class="nav-heading">FELFEDEZÉS</div>
-    <nav class="main-nav">
-      <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Kezdőlap</a>
-      <a class="nav-link" href="turaleiras.html"><span class="nav-icon">⌁</span> Túraleírás</a>
-      <a class="nav-link" href="alkalmazas.html"><span class="nav-icon">▣</span> Alkalmazás letöltése/telepítése<br>Regisztráció</a>
-      <a class="nav-link" href="oklevel.html"><span class="nav-icon">▤</span> Oklevélnyomtatás</a>
-      <a class="nav-link" href="reszidok.html"><span class="nav-icon">◷</span> Pro tipp - részidők</a>
-      <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
-      <a class="nav-link" href="ranglista.html"><span class="nav-icon">☷</span> Ranglista</a>
-      <a class="nav-link active" href="eredmenyek-2026.html" aria-current="page"><span class="nav-icon">↗</span> Eredmények-2026</a>
-      <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
-      <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
-      <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
-    </nav>
-    <div class="sidebar-bottom"><span class="sidebar-season">2027-ES ÉVAD</span><span class="sidebar-motto">A csúcs nem vár. Indulj el!</span></div>
-  </aside>
+  <div id="site-menu"></div>
 
   <main id="main" class="main-content content-page">
     <div class="page-banner">
@@ -79,7 +50,7 @@
           <div class="countdown-unit"><span class="countdown-number" id="minutes">—</span><span class="countdown-label">Perc</span></div>
           <div class="countdown-unit"><span class="countdown-number" id="seconds">—</span><span class="countdown-label">Másodperc</span></div>
         </div>
-        <h3 class="countdown-heading">...van hátra a szezon végéig.</h3>
+        <h3 class="countdown-heading">idő van hátra a szezon végéig.</h3>
         <p class="countdown-status" id="countdown-status" role="status">A záró időpont betöltése folyamatban…</p>
       </section>
       <div class="results-placeholder">
@@ -89,96 +60,6 @@
     </article>
   </main>
 
-  <script>
-    (() => {
-      const toggle=document.querySelector('.menu-toggle');
-      const sidebar=document.querySelector('.sidebar');
-      const backdrop=document.querySelector('.nav-backdrop');
-      if(toggle&&sidebar&&backdrop){
-        const closeMenu=()=>{sidebar.classList.remove('is-open');backdrop.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Menü megnyitása');document.body.classList.remove('menu-open');};
-        toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása');document.body.classList.toggle('menu-open',open);});
-        backdrop.addEventListener('click',closeMenu);
-        sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-      }
-
-      const spreadsheetId='1gzMKu_6k1weFPOJb_IMufuNbqhCV3IPWhctZSjLloos';
-      const sheetGid='1869187385';
-      const endpoint=`https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?gid=${sheetGid}&range=M2&tqx=out%3Ajson`;
-      const status=document.getElementById('countdown-status');
-      const deadlineLabel=document.getElementById('deadline-label');
-      const fields={
-        days:document.getElementById('days'),
-        hours:document.getElementById('hours'),
-        minutes:document.getElementById('minutes'),
-        seconds:document.getElementById('seconds')
-      };
-      let deadline=null;
-      let interval=null;
-
-      function parseSheetDate(value,formatted){
-        if(value instanceof Date) return value;
-        if(typeof value==='string'){
-          const match=value.match(/^Date\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?(?:,\s*(\d+))?\)$/);
-          if(match) return new Date(+match[1],+match[2],+match[3],+(match[4]||0),+(match[5]||0),+(match[6]||0));
-          const parsed=new Date(value);
-          if(!Number.isNaN(parsed.getTime())) return parsed;
-        }
-        if(typeof formatted==='string'){
-          const m=formatted.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-          if(m) return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
-          const parsed=new Date(formatted);
-          if(!Number.isNaN(parsed.getTime())) return parsed;
-        }
-        return null;
-      }
-
-      function render(){
-        if(!deadline) return;
-        const remaining=deadline.getTime()-Date.now();
-        if(remaining<=0){
-          Object.values(fields).forEach(el=>el.textContent='0');
-          status.textContent='A 2026-os szezon lezárult.';
-          return;
-        }
-        let seconds=Math.floor(remaining/1000);
-        const days=Math.floor(seconds/86400); seconds%=86400;
-        const hours=Math.floor(seconds/3600); seconds%=3600;
-        const minutes=Math.floor(seconds/60); seconds%=60;
-        fields.days.textContent=String(days);
-        fields.hours.textContent=String(hours).padStart(2,'0');
-        fields.minutes.textContent=String(minutes).padStart(2,'0');
-        fields.seconds.textContent=String(seconds).padStart(2,'0');
-      }
-
-      async function loadDeadline(){
-        status.classList.remove('error');
-        status.textContent='A záró időpont lekérése folyamatban…';
-        deadlineLabel.textContent='A szezon záró időpontjának lekérése…';
-        if(interval){clearInterval(interval);interval=null;}
-        try{
-          const response=await fetch(endpoint,{cache:'no-store'});
-          if(!response.ok) throw new Error('A Google Táblázat nem érhető el.');
-          const raw=await response.text();
-          const jsonText=raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1);
-          const data=JSON.parse(jsonText);
-          const cell=data?.table?.rows?.[0]?.c?.[0];
-          const parsed=parseSheetDate(cell?.v,cell?.f);
-          if(!parsed||Number.isNaN(parsed.getTime())) throw new Error('Az Adatok munkalap M2 cellája üres, vagy nem értelmezhető dátumot tartalmaz.');
-          deadline=parsed;
-          deadlineLabel.textContent='Szezon vége: '+new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(deadline);
-          status.textContent='';
-          render();
-          interval=setInterval(render,1000);
-        }catch(error){
-          deadline=null;
-          Object.values(fields).forEach(el=>el.textContent='—');
-          status.textContent=error.message||'Nem sikerült lekérni a szezon záró időpontját.';
-          status.classList.add('error');
-          deadlineLabel.textContent='A záró időpont jelenleg nem érhető el.';
-        }
-      }
-      loadDeadline();
-    })();
-  </script>
+  <script src="js/menu.js"></script>
 </body>
 </html>

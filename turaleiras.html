@@ -7,49 +7,11 @@
   <meta name="description" content="Az Everest2X kihívás túraleírása, teljesítési feltételei, megközelítése és fontos tudnivalói.">
   <title>Túraleírás – Everest2X</title>
   <link rel="icon" href="images/logo/everest2x_logo.png">
-  <link rel="stylesheet" href="css/style.css?v=20261211-mobile-fix1">
+  <link rel="stylesheet" href="css/style.css?v=20261211-shared-menu">
 </head>
 <body>
   <a class="skip-link" href="#main">Ugrás a tartalomra</a>
-
-  <header class="mobile-header">
-    <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
-      <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
-      <span>EVEREST<span class="brand-x">2X</span></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <div class="nav-backdrop" hidden></div>
-  <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
-    <a class="sidebar-brand" href="index.html">
-      <img src="images/logo/everest2x_logo.png" alt="Everest2X">
-      <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
-      <span class="brand-tagline">Egy év, egy hegy.</span>
-    </a>
-    <div class="nav-heading">FELFEDEZÉS</div>
-    <nav class="main-nav">
-      <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Kezdőlap</a>
-      <a class="nav-link active" href="turaleiras.html" aria-current="page"><span class="nav-icon">⌁</span> Túraleírás</a>
-      <a class="nav-link" href="alkalmazas.html"><span class="nav-icon">▣</span> Alkalmazás letöltése/telepítése</a>
-      <a class="nav-link nav-cta" href="regisztracio.html"><span class="nav-icon">＋</span> Regisztráció</a>
-      <a class="nav-link" href="oklevel.html"><span class="nav-icon">▤</span> Oklevélnyomtatás</a>
-      <a class="nav-link" href="reszidok.html"><span class="nav-icon">◷</span> Pro tipp - részidők</a>
-      <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
-      <a class="nav-link" href="ranglista.html"><span class="nav-icon">☷</span> Ranglista</a>
-      <a class="nav-link" href="eredmenyek-2026.html"><span class="nav-icon">↗</span> Eredmények-2026</a>
-      <div class="nav-divider"></div>
-      <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
-      <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
-      <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <span class="sidebar-season">2027-ES ÉVAD</span>
-      <span class="sidebar-motto">A csúcs nem vár. Indulj el!</span>
-    </div>
-  </aside>
+  <div id="site-menu"></div>
 
   <main id="main" class="main-content content-page">
     <div class="page-banner">
@@ -121,30 +83,6 @@
     </footer>
   </main>
 
-  <script>
-    (() => {
-      const toggle = document.querySelector('.menu-toggle');
-      const sidebar = document.querySelector('.sidebar');
-      const backdrop = document.querySelector('.nav-backdrop');
-      const closeMenu = () => {
-        sidebar.classList.remove('is-open');
-        backdrop.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Menü megnyitása');
-        document.body.classList.remove('menu-open');
-      };
-      toggle.addEventListener('click', () => {
-        const opening = !sidebar.classList.contains('is-open');
-        sidebar.classList.toggle('is-open', opening);
-        backdrop.hidden = !opening;
-        toggle.setAttribute('aria-expanded', String(opening));
-        toggle.setAttribute('aria-label', opening ? 'Menü bezárása' : 'Menü megnyitása');
-        document.body.classList.toggle('menu-open', opening);
-      });
-      backdrop.addEventListener('click', closeMenu);
-      sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-    })();
-  </script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
