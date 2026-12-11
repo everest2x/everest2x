@@ -60,6 +60,88 @@
     </article>
   </main>
 
+
+  <script>
+    (() => {
+      const spreadsheetId='1gzMKu_6k1weFPOJb_IMufuNbqhCV3IPWhctZSjLloos';
+      const sheetGid='1869187385';
+      const endpoint=`https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?gid=${sheetGid}&range=M2&tqx=out%3Ajson`;
+      const status=document.getElementById('countdown-status');
+      const deadlineLabel=document.getElementById('deadline-label');
+      const fields={
+        days:document.getElementById('days'),
+        hours:document.getElementById('hours'),
+        minutes:document.getElementById('minutes'),
+        seconds:document.getElementById('seconds')
+      };
+      let deadline=null;
+      let interval=null;
+
+      function parseSheetDate(value,formatted){
+        if(value instanceof Date) return value;
+        if(typeof value==='string'){
+          const match=value.match(/^Date\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?(?:,\s*(\d+))?\)$/);
+          if(match) return new Date(+match[1],+match[2],+match[3],+(match[4]||0),+(match[5]||0),+(match[6]||0));
+          const parsed=new Date(value);
+          if(!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        if(typeof formatted==='string'){
+          const m=formatted.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+          if(m) return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+          const parsed=new Date(formatted);
+          if(!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        return null;
+      }
+
+      function render(){
+        if(!deadline) return;
+        const remaining=deadline.getTime()-Date.now();
+        if(remaining<=0){
+          Object.values(fields).forEach(el=>el.textContent='0');
+          status.textContent='A 2026-os szezon lezárult.';
+          return;
+        }
+        let seconds=Math.floor(remaining/1000);
+        const days=Math.floor(seconds/86400); seconds%=86400;
+        const hours=Math.floor(seconds/3600); seconds%=3600;
+        const minutes=Math.floor(seconds/60); seconds%=60;
+        fields.days.textContent=String(days);
+        fields.hours.textContent=String(hours).padStart(2,'0');
+        fields.minutes.textContent=String(minutes).padStart(2,'0');
+        fields.seconds.textContent=String(seconds).padStart(2,'0');
+      }
+
+      async function loadDeadline(){
+        status.classList.remove('error');
+        status.textContent='A záró időpont lekérése folyamatban…';
+        deadlineLabel.textContent='A szezon záró időpontjának lekérése…';
+        if(interval){clearInterval(interval);interval=null;}
+        try{
+          const response=await fetch(endpoint,{cache:'no-store'});
+          if(!response.ok) throw new Error('A Google Táblázat nem érhető el.');
+          const raw=await response.text();
+          const jsonText=raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1);
+          const data=JSON.parse(jsonText);
+          const cell=data?.table?.rows?.[0]?.c?.[0];
+          const parsed=parseSheetDate(cell?.v,cell?.f);
+          if(!parsed||Number.isNaN(parsed.getTime())) throw new Error('Az Adatok munkalap M2 cellája üres, vagy nem értelmezhető dátumot tartalmaz.');
+          deadline=parsed;
+          deadlineLabel.textContent='Szezon vége: '+new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(deadline);
+          status.textContent='A visszaszámláló automatikusan, másodpercenként frissül.';
+          render();
+          interval=setInterval(render,1000);
+        }catch(error){
+          deadline=null;
+          Object.values(fields).forEach(el=>el.textContent='—');
+          status.textContent=error.message||'Nem sikerült lekérni a szezon záró időpontját.';
+          status.classList.add('error');
+          deadlineLabel.textContent='A záró időpont jelenleg nem érhető el.';
+        }
+      }
+      loadDeadline();
+    })();
+  </script>
   <script src="js/menu.js"></script>
 </body>
 </html>
