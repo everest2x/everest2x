@@ -10,7 +10,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; color: #202326; font-family: 'Montserrat', Arial, sans-serif;
-  background: #e9e9e7 url('../images/pagebackground.png') center top / cover fixed no-repeat;
+  background: #e9e9e7 url('../images/pagebackground.webp') center top / cover fixed no-repeat;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
