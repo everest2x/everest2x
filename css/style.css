@@ -21,6 +21,7 @@ button { font: inherit; }
 .sidebar {
   position: fixed; inset: 0 auto 0 0; z-index: 100; display: flex; flex-direction: column;
   width: var(--sidebar-width); padding: 28px 20px 22px; color: #f6f6f5;
+  overflow-y: auto; overscroll-behavior: contain;
   background: linear-gradient(160deg, #292d30, #1d2022); box-shadow: 8px 0 30px #0003;
 }
 .sidebar-brand { display: flex; flex-direction: column; align-items: center; padding: 5px 0 27px; border-bottom: 1px solid #ffffff20; }
@@ -29,7 +30,7 @@ button { font: inherit; }
 .brand-x { color: var(--orange); }
 .brand-tagline { margin-top: 8px; color: #aeb2b4; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
 .nav-heading { margin: 24px 12px 10px; color: #858b8e; font-size: 9px; font-weight: 800; letter-spacing: 2.2px; }
-.main-nav { display: flex; flex-direction: column; gap: 4px; }
+.main-nav { display: flex; flex: 0 0 auto; flex-direction: column; gap: 4px; }
 .nav-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 10px 12px; border-radius: 5px; color: #d7d9d9; font-size: 11px; font-weight: 600; line-height: 1.45; transition: .2s; }
 .nav-link:hover, .nav-link:focus-visible { color: #fff; background: #f47b2029; transform: translateX(3px); outline: none; }
 .nav-link.active { color: #fff; background: #f47b2033; }
@@ -39,7 +40,7 @@ button { font: inherit; }
 .nav-icon { display: inline-flex; flex: 0 0 20px; justify-content: center; color: var(--orange-light); font-size: 17px; }
 .nav-cta .nav-icon { color: #fff; }
 .nav-divider { height: 1px; margin: 10px 8px; background: #ffffff20; }
-.sidebar-bottom { display: flex; flex-direction: column; gap: 7px; margin-top: auto; padding: 17px 12px 0; border-top: 1px solid #ffffff20; }
+.sidebar-bottom { display: flex; flex: 0 0 auto; flex-direction: column; gap: 7px; margin-top: 20px; padding: 17px 12px 0; border-top: 1px solid #ffffff20; }
 .sidebar-season { color: var(--orange-light); font-size: 9px; font-weight: 800; letter-spacing: 2px; }
 .sidebar-motto { color: #9da2a4; font-size: 10px; }
 
@@ -112,6 +113,7 @@ button { font: inherit; }
   .sidebar-brand .brand-name { font-size: 24px; }
   .sidebar-brand .brand-tagline { display: none; }
   .nav-heading { margin-top: 17px; }
+  .main-nav .nav-divider { display: none; }
   .main-content { margin-left: 0; padding-top: 64px; }
   .hero { min-height: min(720px, calc(100svh - 64px)); background-image: linear-gradient(90deg, #0e1215a6, #0e12152e), url('../appbg.webp'), url('../images/pagebackground.png'); background-position: center center; background-size: cover, cover, cover; }
   .hero-content { width: 100%; max-width: 100%; padding: 72px 24px 82px; }
