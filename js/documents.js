@@ -14,17 +14,24 @@
     {
     name: "Everest2X – 2027-es A4 méretű plakát",
     path: "documents/2027 Plakát.jpg",
-    type: "A4 Plakát BW · PNG",
+    type: "Kép · PNG",
     preview: "documents/2027 Plakát.jpg",
     previewType: "image"
     },
     {
-    name: "Everest2X – 2027-es miniplakát",
+    name: "Everest2X – 2027-es A5 méretű miniplakát",
     path: "documents/Everest2x.jpg",
-    type: "Mini plakát · JPG",
+    type: "Kép · JPG",
     preview: "documents/Everest2x.jpg",
     previewType: "image"
-  }
+    },
+    {
+    name: "Everest2X weboldal QR-kódja",
+    path: "QR/everest2x-hu-QR-384.png",
+    type: "QR-kód 384x384 px · PNG",
+    preview: "QR/everest2x-hu-QR-384.png",
+    previewType: "image"
+    },
   ];
 
 
