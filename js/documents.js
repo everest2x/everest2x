@@ -11,7 +11,22 @@
     // { name: "2027-es plakát", path: "documents/everest2x-plakat-2027.webp", type: "Plakát · WEBP", preview: "documents/everest2x-plakat-2027.webp" },
     // Példa PDF-re:
     // { name: "Használati útmutató", path: "documents/hasznalati-utmutato.pdf", type: "PDF dokumentum", preview: "documents/hasznalati-utmutato-elso-oldal.webp" }
+    {
+    name: "Everest2X – 2027-es plakát",
+    path: "documents/everest2x-minta-plakat.png",
+    type: "Plakát · png",
+    preview: "documents/2027 Plakát.jpg",
+    previewType: "image"
+  },
+  {
+    name: "Everest2X – Minta dokumentum",
+    path: "documents/everest2x-minta-dokumentum.pdf",
+    type: "Dokumentum · PDF",
+    preview: "documents/everest2x-minta-dokumentum.pdf",
+    previewType: "pdf"
+  }
   ];
+
 
   const list = document.getElementById("documents-list");
   if (!list) return;
