@@ -12,10 +12,10 @@
     // Példa PDF-re:
     // { name: "Használati útmutató", path: "documents/hasznalati-utmutato.pdf", type: "PDF dokumentum", preview: "documents/hasznalati-utmutato-elso-oldal.webp" }
     {
-    name: "Everest2X – 2027-es plakát",
-    path: "documents/everest2x-minta-plakat.png",
-    type: "Plakát · png",
-    preview: "everest2x-minta-plakat.png",
+    name: "Everest2X – 2027-es A4 méretű plakát",
+    path: "documents/2027 Plakát.jpg",
+    type: "A4 Plakát BW · png",
+    preview: "documents/2027 Plakát.jpg",
     previewType: "image"
     },
     {
