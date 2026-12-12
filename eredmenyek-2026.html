@@ -77,22 +77,76 @@
       let deadline=null;
       let interval=null;
 
-      function parseSheetDate(value,formatted){
-        if(value instanceof Date) return value;
-        if(typeof value==='string'){
-          const match=value.match(/^Date\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?(?:,\s*(\d+))?\)$/);
-          if(match) return new Date(+match[1],+match[2],+match[3],+(match[4]||0),+(match[5]||0),+(match[6]||0));
-          const parsed=new Date(value);
-          if(!Number.isNaN(parsed.getTime())) return parsed;
+      
+      function parseSheetDate(value, formatted) {
+  
+        // A formázott cellaértékből először megpróbáljuk
+        // kiolvasni a teljes dátumot és időpontot.
+        if (typeof formatted === "string") {
+          const text = formatted.trim();
+  
+          // ÉÉÉÉ.HH.NN. ÓÓ:PP:MM
+          let match = text.match(
+            /^(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})\.?(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/
+          );
+
+          if (match) {
+            return new Date(
+              Number(match[1]),
+              Number(match[2]) - 1,
+              Number(match[3]),
+              Number(match[4] || 0),
+              Number(match[5] || 0),
+              Number(match[6] || 0)
+            );
+          }
+      
+          // NN.HH.ÉÉÉÉ ÓÓ:PP:MM
+          match = text.match(
+            /^(\d{1,2})[./-]\s*(\d{1,2})[./-]\s*(\d{4})\.?(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/
+          );
+
+          if (match) {
+            return new Date(
+              Number(match[3]),
+              Number(match[2]) - 1,
+              Number(match[1]),
+              Number(match[4] || 0),
+              Number(match[5] || 0),
+              Number(match[6] || 0)
+            );
+          }
         }
-        if(typeof formatted==='string'){
-          const m=formatted.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-          if(m) return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
-          const parsed=new Date(formatted);
-          if(!Number.isNaN(parsed.getTime())) return parsed;
+
+        // Ha a formázott érték nem használható, feldolgozzuk
+        // a Google GViz nyers dátumértékét.
+        if (value instanceof Date) {
+          return value;
         }
+
+        if (typeof value === "string") {
+          const match = value.match(
+            /^Date\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?(?:,\s*(\d+))?\)$/
+          );
+      
+          if (match) {
+            return new Date(
+              Number(match[1]),
+              Number(match[2]),
+              Number(match[3]),
+              Number(match[4] || 0),
+              Number(match[5] || 0),
+              Number(match[6] || 0)
+            );
+          }
+
+          const parsed = new Date(value);
+          if (!Number.isNaN(parsed.getTime())) return parsed;
+        }
+
         return null;
       }
+
 
       function render(){
         if(!deadline) return;
