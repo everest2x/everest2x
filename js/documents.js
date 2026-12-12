@@ -6,9 +6,9 @@
   const documents = [
     {
       name: "Everest2X – 2027-es A4 méretű plakát",
-      path: "documents/2027 Plakát.jpg",
-      type: "Kép · JPG",
-      preview: "documents/2027 Plakát.jpg",
+      path: "documents/Everest 2X 2027 plakát.png",
+      type: "Kép · PNG",
+      preview: "documents/Everest 2X 2027 plakát.png",
       previewType: "image"
     },
     {
