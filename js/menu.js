@@ -14,6 +14,7 @@
     ["adatkezeles.html", "⌑", "Adatkezelési tájékoztató"],
     ["gyik.html", "?", "GyIK"],
     ["kapcsolat.html", "✉", "Kapcsolat"]
+    ["dokumentumtar.html", "▤", "Dokumentumtár"]
   ];
 
   // A 2027-es eredmények menüpontja csak 2028. február 1-jétől látható.
