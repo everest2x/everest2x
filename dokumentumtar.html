@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Az Everest2X plakátjai, képei és letölthető dokumentumai.">
+  <title>Dokumentumtár | Everest2X</title>
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261212-dokumentumtar">
+  <style>
+    .documents-content{max-width:1100px}
+    .documents-intro{color:#343434;line-height:1.75;margin:0 0 1.5rem}
+    .documents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+    .document-card{position:relative;min-width:0;padding:1.15rem;border:1px solid rgba(32,35,38,.13);border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(0,0,0,.055);transition:transform .18s ease,box-shadow .18s ease}
+    .document-card:hover,.document-card:focus-within{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+    .document-main{display:flex;align-items:center;gap:.85rem;min-width:0}
+    .document-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:54px;border-radius:9px;background:#f3f4f4;color:#c65e16;font-size:1.65rem}
+    .document-name{min-width:0;color:#24282b;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+    .document-meta{margin-top:.3rem;color:#70777b;font-size:.82rem}
+    .document-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
+    .document-download{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem .9rem;border-radius:8px;background:#e87522;color:#fff!important;font-weight:750;text-decoration:none!important}
+    .document-download:hover{filter:brightness(1.08)}
+    .document-preview-toggle{border:0;background:transparent;color:#a94e12;font:inherit;font-weight:700;cursor:pointer;padding:.5rem .2rem}
+    .document-preview{margin-top:.9rem;padding-top:.85rem;border-top:1px solid #e8e8e8}
+    .document-preview img,.document-preview iframe{display:block;width:100%;max-height:360px;object-fit:contain;border:0;border-radius:7px;background:#f3f4f4}
+    .document-preview iframe{height:340px}
+    .document-preview-note{margin:.5rem 0 0;color:#687076;font-size:.8rem;line-height:1.45}
+    .documents-empty{padding:1.5rem;border:1px dashed rgba(32,35,38,.25);border-radius:12px;color:#596168;text-align:center;background:rgba(255,255,255,.65)}
+    .documents-empty strong{display:block;margin-bottom:.35rem;color:#292d30}
+    @media(hover:hover) and (min-width:700px){
+      .document-card.has-hover-preview .document-preview{display:none;position:absolute;z-index:5;left:1rem;right:1rem;top:calc(100% - .25rem);padding:.75rem;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+      .document-card.has-hover-preview:hover .document-preview,.document-card.has-hover-preview:focus-within .document-preview{display:block}
+      .document-card.has-hover-preview .document-preview-toggle{display:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <div id="site-menu"></div>
+
+  <main id="main" class="main-content content-page">
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow"><span></span> LETÖLTHETŐ ANYAGOK</p>
+        <h1>DOKUMENTUMTÁR</h1>
+        <p>Plakátok, képek és az Everest2X-hez kapcsolódó dokumentumok.</p>
+      </div>
+    </div>
+
+    <article class="content-panel documents-content">
+      <p class="documents-intro">Az itt található anyagokat megnyithatod vagy letöltheted. A képeknél és dokumentumoknál előnézet is elérhető, ahol a fájltípus ezt lehetővé teszi.</p>
+      <div id="documents-list" class="documents-grid" aria-live="polite">
+        <div class="documents-empty"><strong>A dokumentumtár előkészítés alatt áll.</strong>A feltöltött fájlok hamarosan itt jelennek meg.</div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+      <span>© 2027 Everest2X · Egy év, egy hegy.</span>
+      <a href="adatkezeles.html">Adatkezelési tájékoztató</a>
+    </footer>
+  </main>
+
+  <script src="js/menu.js"></script>
+  <script src="js/documents.js?v=20261212-1"></script>
+</body>
+</html>
