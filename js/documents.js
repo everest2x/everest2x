@@ -15,7 +15,14 @@
     name: "Everest2X – 2027-es plakát",
     path: "documents/everest2x-minta-plakat.png",
     type: "Plakát · png",
-    preview: "documents/2027 Plakát.jpg",
+    preview: "everest2x-minta-plakat.png",
+    previewType: "image"
+    },
+    {
+    name: "Everest2X – 2027-es miniplakát",
+    path: "documents/Everest2x.png",
+    type: "Mini plakát · png",
+    preview: "documents/Everest2x.png",
     previewType: "image"
   },
   {
