@@ -8,14 +8,14 @@
       name: "Everest2X – 2027-es A4 méretű plakát",
       path: "documents/Everest 2X 2027 plakát.png",
       type: "Kép · PNG",
-      preview: "documents/Everest 2X 2027 plakát.png",
+      preview: "documents/Everest 2X 2027 plakát.webp",
       previewType: "image"
     },
     {
       name: "Everest2X – 2027-es A5 méretű miniplakát",
       path: "documents/Everest2x.jpg",
       type: "Kép · JPG",
-      preview: "documents/Everest2x.jpg",
+      preview: "documents/Everest2x.webp",
       previewType: "image"
     },
     {
