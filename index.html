@@ -18,10 +18,17 @@
       <div class="hero-content">
         <h1 id="hero-title">EVEREST<span>2X</span></h1>
         <p class="hero-subtitle">Egy év, egy hegy. <strong>Te képes vagy rá?</strong></p>
+        <p class="hero-season-note">Hamarosan indul a 2027-es szezon!</p>
         <a class="primary-button" href="alkalmazas.html#regisztracio">REGISZTRÁLOK <span aria-hidden="true">→</span></a>
         <div class="hero-note"><span class="note-line"></span> A KIHÍVÁS RÓLAD SZÓL</div>
-        <p class="hero-description">Tűzz ki egy célt, indulj el, és lépj közelebb a saját csúcsodhoz!<BR>
-        Everest2X - Kihívás az Eged-hegyen. Instant teljesítménytúra Eger mellett</p>
+        <p class="hero-description">
+         Tűzz ki egy célt, indulj el, és lépj közelebb a saját csúcsodhoz!<br>
+          Everest2X - Kihívás az Eged-hegyen. Instant teljesítménytúra Eger mellett
+        </p>
+
+        <p class="collective-box">
+          Eddig <strong id="collective-elevation">...</strong> szintemelkedést tettünk meg együtt.
+        </p>
       </div>
       <a class="scroll-cue" href="#felfedezes" aria-label="Tovább a menühöz"><span></span></a>
     </section>
@@ -56,5 +63,46 @@
   </main>
 
   <script src="js/menu.js"></script>
+
+  <script>
+    (async function loadCollectiveElevation() {
+      const spreadsheetId = '1gzMKu_6k1weFPOJb_IMufuNbqhCV3IPWhctZSjLloos';
+
+      const endpoint =
+        `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?sheet=Referencia&range=B1&tqx=out%3Ajson`;
+
+      const target = document.getElementById('collective-elevation');
+
+      try {
+        const response = await fetch(endpoint, { cache: 'no-store' });
+
+        if (!response.ok) {
+          throw new Error('A táblázat nem érhető el.');
+        }
+
+        const text = await response.text();
+
+        const jsonText = text.substring(
+          text.indexOf('{'),
+          text.lastIndexOf('}') + 1
+        );
+
+        const data = JSON.parse(jsonText);
+        const cell = data?.table?.rows?.[0]?.c?.[0];
+
+        const value = cell?.f || cell?.v;
+
+        if (value == null || value === '') {
+          throw new Error('A Referencia!B1 cella üres.');
+        }
+
+        target.textContent = value;
+
+      } catch (error) {
+        console.error('Szintemelkedés beolvasási hiba:', error);
+        target.textContent = 'adat betöltése folyamatban';
+      }
+    })();
+  </script>
 </body>
 </html>
