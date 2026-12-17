@@ -36,7 +36,7 @@ button { font: inherit; }
 .sidebar-brand img {
   display: block;
   width: 85%;
-  
+  height: auto;
   object-fit: contain;
   margin: 0;
 }
