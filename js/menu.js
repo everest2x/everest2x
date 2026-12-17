@@ -38,8 +38,7 @@
   mount.innerHTML = `
     <header class="mobile-header">
       <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
-        <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
-        <span>EVEREST<span class="brand-x">2X</span></span>
+        <img src="images/logo/everest2x-logo-uj.png" alt="Everest2X logó">
       </a>
       <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
