@@ -88,6 +88,17 @@ button { font: inherit; }
 .site-footer > span:first-child { color: #fff; font: 800 17px 'Barlow Condensed', sans-serif; letter-spacing: 2px; }
 .site-footer a:hover { color: var(--orange-light); }
 .mobile-header, .nav-backdrop { display: none; }
+.mobile-brand {
+  display: flex;
+  align-items: center;
+}
+
+.mobile-brand img {
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  display: block;
+}
 
 @media (max-width: 1100px) {
   :root { --sidebar-width: 245px; }
@@ -98,17 +109,6 @@ button { font: inherit; }
 @media (max-width: 1024px) {
   body { background-image: url('../appbg.webp'), url('../images/pagebackground.png'); background-position: center top; background-size: cover, cover; background-attachment: scroll; }
   .mobile-header { position: fixed; z-index: 120; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 18px; color: #fff; background: #1d2022f5; box-shadow: 0 3px 15px #0003; }
-  .mobile-brand {
-    display: flex;
-    align-items: center;
-  }
-
-  .mobile-brand img {
-    max-height: 50px;
-    width: auto;
-    height: auto;
-    display: block;
-  }
   .menu-toggle { display: flex; width: 43px; height: 43px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0; border: 1px solid #ffffff38; border-radius: 4px; background: transparent; cursor: pointer; }
   .menu-toggle span { display: block; width: 19px; height: 2px; background: #fff; transition: transform .2s, opacity .2s; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
