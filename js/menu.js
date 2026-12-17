@@ -46,10 +46,8 @@
     </header>
     <div class="nav-backdrop" hidden></div>
     <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
-      <a class="sidebar-brand" href="index.html">
-        <img src="images/logo/everest2x_logo.png" alt="Everest2X">
-        <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
-        <span class="brand-tagline">Egy év, egy hegy.</span>
+      <a class="sidebar-brand" href="index.html" aria-label="Everest2X – főoldal">
+        <img src="images/logo/everest2x-logo-uj.png" alt="Everest2X logó">
       </a>
       <div class="nav-heading">FELFEDEZÉS</div>
       <nav class="main-nav">${navLinks}</nav>
