@@ -70,6 +70,7 @@
       width:100%;
       border-collapse:collapse;
       font-size:.95rem;
+      table-layout:auto;
     }
 
     .leaderboard-table th {
@@ -116,9 +117,10 @@
     }
 
     .leaderboard-number {
-      text-align:right;
+      text-align:left;
       white-space:nowrap;
       font-variant-numeric:tabular-nums;
+      width:1%;
     }
 
     .leaderboard-name {
@@ -321,7 +323,7 @@
           "Helyezés",
           "Versenyző",
           "Csúcsérintés",
-          "Megtett méter",
+          "Szintemelkedés",
           "Státusz"
         ].forEach(title => {
           header.appendChild(makeCell("th", title));
