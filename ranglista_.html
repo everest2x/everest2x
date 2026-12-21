@@ -1,0 +1,447 @@
+
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Az Everest2X kihívás aktuális ranglistája.">
+  <title>Ranglista | Everest2X</title>
+
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261211-shared-menu">
+
+  <style>
+    .leaderboard-meta {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      margin:0 0 1.2rem;
+      padding:1rem 1.15rem;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:12px;
+      background:rgba(255,255,255,.035);
+    }
+
+    .leaderboard-meta strong {
+      display:block;
+      color:var(--accent,#f47b20);
+      margin-bottom:.25rem;
+    }
+
+    .leaderboard-time {
+      font-variant-numeric:tabular-nums;
+      font-weight:700;
+      font-size:1.05rem;
+    }
+
+    .leaderboard-reload {
+      border:0;
+      border-radius:8px;
+      padding:.7rem 1rem;
+      background:var(--accent,#f47b20);
+      color:#fff;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .leaderboard-reload:hover {
+      filter:brightness(1.08);
+    }
+
+    .leaderboard-reload:disabled {
+      opacity:.6;
+      cursor:wait;
+    }
+
+    .leaderboard-wrap {
+      width:100%;
+      overflow-x:auto;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:12px;
+      background:#fff;
+      color:#252525;
+    }
+
+    .leaderboard-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:.95rem;
+    }
+
+    .leaderboard-table th {
+      padding:1rem .85rem;
+      background:#202326;
+      color:#fff;
+      text-align:left;
+      white-space:nowrap;
+      font-weight:700;
+    }
+
+    .leaderboard-table td {
+      padding:.85rem;
+      border-bottom:1px solid #e8e8e8;
+      vertical-align:middle;
+    }
+
+    .leaderboard-table tbody tr:last-child td {
+      border-bottom:0;
+    }
+
+    .leaderboard-table tbody tr:nth-child(even) {
+      background:#f6f6f6;
+    }
+
+    .leaderboard-table tbody tr.completed {
+      background:#e2f1e5;
+      color:#245b34;
+      font-weight:600;
+    }
+
+    .leaderboard-table tbody tr.completed:nth-child(even) {
+      background:#d8ecdd;
+    }
+
+    .leaderboard-table tbody tr.completed td {
+      border-bottom-color:#c5dfcc;
+    }
+
+    .leaderboard-rank {
+      font-weight:800;
+      white-space:nowrap;
+      text-align:center;
+    }
+
+    .leaderboard-number {
+      text-align:right;
+      white-space:nowrap;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .leaderboard-name {
+      font-weight:700;
+      min-width:150px;
+    }
+
+    .leaderboard-status {
+      white-space:nowrap;
+      font-size:.88rem;
+    }
+
+    .leaderboard-empty,
+    .leaderboard-error {
+      padding:2rem;
+      text-align:center;
+      color:#555;
+      background:#fff;
+    }
+
+    .leaderboard-error {
+      color:#a32d2d;
+    }
+
+    .leaderboard-help {
+      margin-top:1rem;
+      color:#aaa;
+      font-size:.92rem;
+    }
+
+    @media(max-width:640px) {
+      .leaderboard-meta {
+        align-items:flex-start;
+      }
+
+      .leaderboard-table {
+        font-size:.82rem;
+      }
+
+      .leaderboard-table th,
+      .leaderboard-table td {
+        padding:.7rem .55rem;
+      }
+
+      .leaderboard-status {
+        font-size:.78rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <div id="site-menu"></div>
+
+  <main id="main" class="main-content content-page">
+
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow">
+          <span></span> AZ AKTUÁLIS ÉVAD ÁLLÁSA
+        </p>
+
+        <h1>RANGLISTA</h1>
+
+        <p>Kövesd nyomon a kihívás résztvevőinek aktuális teljesítményét!</p>
+      </div>
+    </div>
+
+    <article class="content-panel">
+
+      <div class="leaderboard-meta" aria-live="polite">
+        <div>
+          <strong>A ranglista lekérésének időpontja*</strong>
+          <span class="leaderboard-time" id="loaded-at">
+            Betöltés folyamatban…
+          </span>
+        </div>
+
+        <button
+          class="leaderboard-reload"
+          id="reload-board"
+          type="button">
+          Ranglista frissítése
+        </button>
+      </div>
+
+      <div class="leaderboard-wrap">
+
+        <div id="leaderboard-container">
+          <div class="leaderboard-empty">
+            A ranglista betöltése folyamatban…
+          </div>
+        </div>
+
+      </div>
+
+      <p class="leaderboard-help">
+        *Az időpont azt mutatja, mikor kérte le és töltötte be
+        a böngésző a ranglista adatait.
+      </p>
+
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CSV_URL =
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ83X6XKU8fAmu6ERrJ30j2DNoswesxkCaW63iZDwSQ0zCueUUJ7cD_HBsAuHY-1mq5Ge61Xwc9UdjV/pub?gid=2060031040&single=true&output=csv";
+
+      const container =
+        document.getElementById("leaderboard-container");
+
+      const time =
+        document.getElementById("loaded-at");
+
+      const reload =
+        document.getElementById("reload-board");
+
+      if (!container || !time || !reload) return;
+
+      // CSV feldolgozása, az idézőjelek és vesszők kezelésével.
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let value = "";
+        let quoted = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const char = text[i];
+
+          if (char === '"') {
+            if (quoted && text[i + 1] === '"') {
+              value += '"';
+              i++;
+            } else {
+              quoted = !quoted;
+            }
+          } else if (char === "," && !quoted) {
+            row.push(value);
+            value = "";
+          } else if (
+            (char === "\n" || char === "\r") &&
+            !quoted
+          ) {
+            if (char === "\r" && text[i + 1] === "\n") i++;
+
+            row.push(value);
+            rows.push(row);
+
+            row = [];
+            value = "";
+          } else {
+            value += char;
+          }
+        }
+
+        if (value !== "" || row.length > 0) {
+          row.push(value);
+          rows.push(row);
+        }
+
+        return rows;
+      }
+
+      function makeCell(tag, value, className) {
+        const cell = document.createElement(tag);
+
+        if (className) {
+          cell.className = className;
+        }
+
+        cell.textContent = value;
+
+        return cell;
+      }
+
+      function renderTable(rows) {
+        // Az első sor a fejléc.
+        const data = rows.slice(1).filter(row =>
+          row.some(cell => String(cell || "").trim() !== "")
+        );
+
+        if (!data.length) {
+          container.innerHTML =
+            '<div class="leaderboard-empty">Jelenleg nincs megjeleníthető versenyző.</div>';
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "leaderboard-table";
+
+        const thead = document.createElement("thead");
+        const header = document.createElement("tr");
+
+        [
+          "Helyezés",
+          "Versenyző",
+          "Csúcsérintés",
+          "Megtett méter",
+          "Státusz"
+        ].forEach(title => {
+          header.appendChild(makeCell("th", title));
+        });
+
+        thead.appendChild(header);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        data.forEach(row => {
+          const distance = (row[0] || "").trim();
+          const name = (row[1] || "").trim();
+          const peaks = (row[2] || "").trim();
+          const rank = (row[3] || "").trim();
+          const status = (row[4] || "").trim();
+
+          if (!name) return;
+
+          const tr = document.createElement("tr");
+
+          if (status.includes("TELJESÍTVE")) {
+            tr.classList.add("completed");
+          }
+
+          tr.appendChild(
+            makeCell("td", rank, "leaderboard-rank")
+          );
+
+          tr.appendChild(
+            makeCell("td", name, "leaderboard-name")
+          );
+
+          tr.appendChild(
+            makeCell("td", peaks, "leaderboard-number")
+          );
+
+          tr.appendChild(
+            makeCell("td", distance, "leaderboard-number")
+          );
+
+          tr.appendChild(
+            makeCell("td", status, "leaderboard-status")
+          );
+
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+
+        container.replaceChildren(table);
+      }
+
+      function showTime() {
+        time.textContent = new Intl.DateTimeFormat("hu-HU", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        }).format(new Date());
+      }
+
+      async function loadLeaderboard() {
+        reload.disabled = true;
+        reload.textContent = "Frissítés…";
+
+        time.textContent = "Adatok lekérése…";
+
+        try {
+          const separator =
+            CSV_URL.includes("?") ? "&" : "?";
+
+          const response = await fetch(
+            CSV_URL + separator + "_=" + Date.now(),
+            { cache: "no-store" }
+          );
+
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          const csv = await response.text();
+
+          if (!csv || csv.trim() === "") {
+            throw new Error("Üres adat érkezett.");
+          }
+
+          const rows = parseCSV(csv);
+
+          renderTable(rows);
+          showTime();
+
+        } catch (error) {
+          console.error("Ranglista betöltési hiba:", error);
+
+          container.innerHTML =
+            '<div class="leaderboard-error">' +
+            'A ranglista betöltése nem sikerült. ' +
+            'Kérlek, próbáld meg később újra.' +
+            '</div>';
+
+          time.textContent = "Sikertelen lekérés";
+
+        } finally {
+          reload.disabled = false;
+          reload.textContent = "Ranglista frissítése";
+        }
+      }
+
+      reload.addEventListener("click", loadLeaderboard);
+
+      loadLeaderboard();
+
+    })();
+  </script>
+
+  <script src="js/menu.js"></script>
+
+</body>
+</html>
