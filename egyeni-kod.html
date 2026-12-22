@@ -285,8 +285,6 @@
             A kód 10 percig érvényes, és csak egyszer használható fel.
           </p>
 
-          <div id="turnstile-verify" class="turnstile-placeholder"></div>
-
           <button id="verify-button" class="code-button" type="button">
             Azonosítás
           </button>
@@ -311,8 +309,6 @@
           </div>
 
           <div class="code-actions">
-            <div id="turnstile-manage" class="turnstile-placeholder"></div>
-
             <label class="code-label" for="new-code">
               Új egyéni kód
             </label>
@@ -381,7 +377,6 @@
     // ÁLLAPOT
     // =====================================================
 
-    let turnstileWidgetId = null;
     let turnstileReady = false;
     let sessionToken = "";
     let requestInProgress = false;
@@ -526,21 +521,31 @@
     async function apiRequest(action, data = {}, button = null) {
       if (requestInProgress) return null;
 
-      const widgetName =
-        action === "request_code" ? "email" :
-        action === "verify_code" ? "verify" :
-        "manage";
-
       setBusy(true, button);
       clearStatus();
 
       try {
-        const turnstileToken = await getTurnstileToken(widgetName);
+        // Turnstile-ellenőrzés kizárólag az első e-mail-kérésnél kell.
+        let turnstileToken = null;
 
-        if (!turnstileToken) {
-          throw new Error(
-            "A biztonsági ellenőrzés nem sikerült vagy időtúllépés történt. Kérlek próbáld újra."
-          );
+        if (action === "request_code") {
+          turnstileToken = await getTurnstileToken("email");
+
+          if (!turnstileToken) {
+            throw new Error(
+              "A biztonsági ellenőrzés nem sikerült vagy időtúllépés történt. Kérlek próbáld újra."
+            );
+          }
+        }
+
+        const payload = {
+          action,
+          ...data
+        };
+
+        // A tokent csak a request_code kéréshez küldjük tovább.
+        if (turnstileToken) {
+          payload.turnstileToken = turnstileToken;
         }
 
         const response = await fetch(WORKER_URL, {
@@ -548,11 +553,7 @@
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            action,
-            ...data,
-            turnstileToken
-          }),
+          body: JSON.stringify(payload),
           cache: "no-store"
         });
 
