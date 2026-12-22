@@ -243,14 +243,19 @@
             required
           >
 
-          <p class="code-help">
-            A rendszer a regisztrációkor megadott e-mail-címre küld
-            egy egyszer használatos megerősítő kódot.
+          <div class="notice-block">
+          <strong>E-mailes megerősítés</strong>
+          <p>
+            A megadott e-mail-címre egy egyszer használatos,
+            hatjegyű megerősítő kódot küldünk. Ezzel tudod igazolni,
+            hogy valóban te kezeled a regisztrált e-mail-fiókot.
           </p>
+        </div>
 
-          <button id="request-button" class="code-button" type="button">
-            Megerősítő kód kérése
-          </button>
+
+        <button id="request-button" class="code-button" type="button">
+          Megerősítő kód kérése
+        </button>
         </section>
 
         <!-- 2. E-mailben kapott kód -->
@@ -389,7 +394,7 @@
       turnstileWidgetId = turnstile.render("#turnstile-container", {
       sitekey: TURNSTILE_SITEKEY,
       size: "normal",
-      appearance: "execute",
+      appearance: "always",
       execution: "execute",
       callback: function (token) {
           // A tokent az adott kérés callbackje kezeli.
