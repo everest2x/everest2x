@@ -251,7 +251,7 @@
             hogy valóban te kezeled a regisztrált e-mail-fiókot.
           </p>
         </div>
-
+        <div id="turnstile-email" class="turnstile-placeholder"></div>
 
         <button id="request-button" class="code-button" type="button">
           Megerősítő kód kérése
@@ -285,6 +285,8 @@
             A kód 10 percig érvényes, és csak egyszer használható fel.
           </p>
 
+          <div id="turnstile-verify" class="turnstile-placeholder"></div>
+
           <button id="verify-button" class="code-button" type="button">
             Azonosítás
           </button>
@@ -309,6 +311,8 @@
           </div>
 
           <div class="code-actions">
+            <div id="turnstile-manage" class="turnstile-placeholder"></div>
+
             <label class="code-label" for="new-code">
               Új egyéni kód
             </label>
@@ -358,8 +362,6 @@
     </article>
   </main>
 
-  <div id="turnstile-container" class="turnstile-placeholder"></div>
-
   <script src="js/menu.js" defer></script>
 
   <script>
@@ -390,55 +392,87 @@
     // TURNSTILE
     // =====================================================
 
+    const turnstileWidgets = {};
+    const turnstileCallbacks = {};
+
     window.onTurnstileLoaded = function () {
-      turnstileWidgetId = turnstile.render("#turnstile-container", {
-      sitekey: TURNSTILE_SITEKEY,
-      size: "normal",
-      appearance: "always",
-      execution: "execute",
-      callback: function (token) {
-          // A tokent az adott kérés callbackje kezeli.
-          if (turnstileCallback) {
-            const callback = turnstileCallback;
-            turnstileCallback = null;
-            callback(token);
+      turnstileReady = true;
+      createTurnstileWidget("email");
+    };
+
+    function createTurnstileWidget(name) {
+      if (!turnstileReady) return null;
+      if (turnstileWidgets[name] !== undefined) {
+        return turnstileWidgets[name];
+      }
+
+      const container = document.getElementById("turnstile-" + name);
+      if (!container) {
+        throw new Error("Hiányzó Turnstile konténer: " + name);
+      }
+
+      const widgetId = turnstile.render(container, {
+        sitekey: TURNSTILE_SITEKEY,
+        size: "normal",
+        appearance: "always",
+        execution: "execute",
+        callback: function (token) {
+          const resolve = turnstileCallbacks[name];
+          if (resolve) {
+            clearTimeout(resolve.timer);
+            delete turnstileCallbacks[name];
+            resolve(token);
           }
         },
         "error-callback": function () {
-          if (turnstileCallback) {
-            const callback = turnstileCallback;
-            turnstileCallback = null;
-            callback(null);
+          const resolve = turnstileCallbacks[name];
+          if (resolve) {
+            clearTimeout(resolve.timer);
+            delete turnstileCallbacks[name];
+            resolve(null);
           }
         },
         "expired-callback": function () {
-          if (turnstileCallback) {
-            const callback = turnstileCallback;
-            turnstileCallback = null;
-            callback(null);
+          const resolve = turnstileCallbacks[name];
+          if (resolve) {
+            clearTimeout(resolve.timer);
+            delete turnstileCallbacks[name];
+            resolve(null);
           }
         }
       });
 
-      turnstileReady = true;
-    };
+      turnstileWidgets[name] = widgetId;
+      return widgetId;
+    }
 
-    let turnstileCallback = null;
-
-    function getTurnstileToken() {
+    function getTurnstileToken(name) {
       return new Promise((resolve) => {
-        if (!turnstileReady || turnstileWidgetId === null) {
+        if (!turnstileReady) {
           resolve(null);
           return;
         }
 
-        turnstileCallback = resolve;
-
         try {
-          turnstile.reset(turnstileWidgetId);
-          turnstile.execute(turnstileWidgetId);
+          const widgetId = createTurnstileWidget(name);
+          if (widgetId === null) {
+            resolve(null);
+            return;
+          }
+
+          const safeResolve = (token) => {
+            clearTimeout(safeResolve.timer);
+            resolve(token);
+          };
+          safeResolve.timer = setTimeout(() => {
+            delete turnstileCallbacks[name];
+            safeResolve(null);
+          }, 120000);
+
+          turnstileCallbacks[name] = safeResolve;
+          turnstile.reset(widgetId);
+          turnstile.execute(widgetId);
         } catch (error) {
-          turnstileCallback = null;
           resolve(null);
         }
       });
@@ -492,15 +526,20 @@
     async function apiRequest(action, data = {}, button = null) {
       if (requestInProgress) return null;
 
+      const widgetName =
+        action === "request_code" ? "email" :
+        action === "verify_code" ? "verify" :
+        "manage";
+
       setBusy(true, button);
       clearStatus();
 
       try {
-        const turnstileToken = await getTurnstileToken();
+        const turnstileToken = await getTurnstileToken(widgetName);
 
         if (!turnstileToken) {
           throw new Error(
-            "A biztonsági ellenőrzés nem sikerült. Kérlek próbáld újra."
+            "A biztonsági ellenőrzés nem sikerült vagy időtúllépés történt. Kérlek próbáld újra."
           );
         }
 
@@ -611,6 +650,7 @@
 
       document.getElementById("otp").value = "";
 
+      showSection("section-manage");
       await loadMyCode();
     });
 
@@ -744,7 +784,7 @@
       clearStatus();
     });
 
-        // =====================================================
+    // =====================================================
     // TURNSTILE SZKRIPT BETÖLTÉSE
     // =====================================================
 
@@ -753,6 +793,9 @@
       "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded";
     turnstileScript.async = true;
     turnstileScript.defer = true;
+    turnstileScript.onerror = function () {
+      showStatus("A Cloudflare biztonsági ellenőrzés nem tölthető be. Ellenőrizd az internetkapcsolatot vagy a böngésző tartalomblokkolását.", "error");
+    };
     document.head.appendChild(turnstileScript);
 
   </script>
