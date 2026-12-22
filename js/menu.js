@@ -13,6 +13,7 @@
     ["eredmenyek-2026.html", "↗", "Eredmények-2026"],
     ["adatkezeles.html", "⌑", "Adatkezelési tájékoztató"],
     ["gyik.html", "?", "GyIK"],
+    ["egyeni-kod.html", "⌑", "Egyéni kód kezelése"],
     ["kapcsolat.html", "✉", "Kapcsolat"],
     ["dokumentumtar.html", "▤", "Dokumentumtár"]
   ];
