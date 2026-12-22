@@ -11,11 +11,6 @@
   <link rel="icon" href="images/logo/everest2x_logo.png">
   <link rel="stylesheet" href="css/style.css?v=20261222-custom-code1">
 
-  <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded"
-    async defer>
-  </script>
-
   <style>
     .code-card {
       max-width: 650px;
@@ -392,9 +387,11 @@
 
     window.onTurnstileLoaded = function () {
       turnstileWidgetId = turnstile.render("#turnstile-container", {
-        sitekey: TURNSTILE_SITEKEY,
-        size: "invisible",
-        callback: function (token) {
+      sitekey: TURNSTILE_SITEKEY,
+      size: "normal",
+      appearance: "execute",
+      execution: "execute",
+      callback: function (token) {
           // A tokent az adott kérés callbackje kezeli.
           if (turnstileCallback) {
             const callback = turnstileCallback;
@@ -741,6 +738,17 @@
       showSection("section-email");
       clearStatus();
     });
+
+        // =====================================================
+    // TURNSTILE SZKRIPT BETÖLTÉSE
+    // =====================================================
+
+    const turnstileScript = document.createElement("script");
+    turnstileScript.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded";
+    turnstileScript.async = true;
+    turnstileScript.defer = true;
+    document.head.appendChild(turnstileScript);
 
   </script>
 </body>
