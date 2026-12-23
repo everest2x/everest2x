@@ -15,7 +15,7 @@
     .code-card {
       max-width: 650px;
       margin: 0 auto;
-      padding: 30px;
+      padding: 20px 25px;
       background: #fff;
       border-radius: 5px;
       box-shadow: 0 8px 30px #20232612;
@@ -23,13 +23,19 @@
 
     .code-card h2 {
       margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .code-card p {
+      margin-top: 5px;
+      margin-bottom: 12px;
     }
 
     .code-field {
       display: block;
       width: 100%;
-      margin: 9px 0 20px;
-      padding: 14px 15px;
+      margin: 5px 0 12px;
+      padding: 11px 13px;
       border: 1px solid #d5d7d8;
       border-radius: 4px;
       background: #fafafa;
@@ -51,10 +57,10 @@
     }
 
     .code-help {
-      margin: -10px 0 20px !important;
+      margin: 0 0 12px !important;
       color: #777e82;
       font-size: 11px;
-      line-height: 1.7;
+      line-height: 1.5;
     }
 
     .code-button {
@@ -62,8 +68,8 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      min-height: 49px;
-      padding: 13px 18px;
+      min-height: 43px;
+      padding: 10px 15px;
       border: 0;
       border-radius: 3px;
       color: #fff;
@@ -107,8 +113,8 @@
 
     .code-status {
       display: none;
-      margin: 20px 0 0;
-      padding: 15px 17px;
+      margin: 15px 0 0;
+      padding: 13px 15px;
       border-left: 4px solid var(--orange);
       border-radius: 3px;
       background: #fff4e9;
@@ -143,8 +149,8 @@
     }
 
     .current-code {
-      margin: 18px 0;
-      padding: 20px;
+      margin: 15px 0;
+      padding: 16px;
       border: 1px dashed #f47b20;
       border-radius: 4px;
       background: #fff9f3;
@@ -169,7 +175,7 @@
     }
 
     .code-actions {
-      margin-top: 20px;
+      margin-top: 15px;
     }
 
     .code-actions button + button {
@@ -192,7 +198,7 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      margin: 12px auto;
+      margin: 6px auto;
       text-align: center;
     }
 
@@ -200,7 +206,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: -8px 0 16px;
+      margin: -5px 0 12px;
       color: #555d61;
       font-size: 12px;
       font-weight: 600;
@@ -216,7 +222,7 @@
 
     .code-validation-message {
       display: none;
-      margin: -10px 0 16px;
+      margin: -5px 0 12px;
       padding: 11px 13px;
       border-left: 4px solid #bd3930;
       border-radius: 3px;
@@ -230,13 +236,52 @@
       display: block;
     }
 
+    /* Fontos tudnivaló a kódkezelési részen belül */
+
+    .code-card .notice-block {
+      margin: 12px 0;
+      padding: 12px 15px;
+    }
+
+    .code-card .notice-block p {
+      margin: 5px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
     @media (max-width: 600px) {
       .code-card {
-        padding: 21px 17px;
+        padding: 16px 14px;
+      }
+
+      .code-card h2 {
+        margin-bottom: 6px;
+      }
+
+      .code-card p {
+        margin-bottom: 9px;
+      }
+
+      .code-field {
+        padding: 10px 12px;
+        margin-bottom: 9px;
+      }
+
+      .code-button {
+        min-height: 41px;
+      }
+
+      .current-code {
+        padding: 13px;
+        margin: 12px 0;
       }
 
       .current-code strong {
         font-size: 26px;
+      }
+
+      .code-card .notice-block {
+        padding: 10px 12px;
       }
     }
   </style>
@@ -248,6 +293,7 @@
   <div id="site-menu"></div>
 
   <main id="main" class="main-content content-page">
+
     <div class="page-banner">
       <div class="page-banner-content">
         <p class="eyebrow"><span></span> VERSENYZŐI SZOLGÁLTATÁS</p>
@@ -261,7 +307,9 @@
       <div class="code-card">
 
         <!-- 1. E-mail azonosítás -->
+
         <section id="section-email" class="code-section active">
+
           <h2>Azonosítás</h2>
 
           <p>
@@ -269,36 +317,35 @@
             regisztrált e-mail-címeddel kell azonosítanod magad.
           </p>
 
-          <label class="code-label" for="email">
-            Regisztrált e-mail-cím
-          </label>
-
           <input
             id="email"
             class="code-field"
             type="email"
             maxlength="254"
             autocomplete="email"
-            placeholder="pelda@gmail.com"
+            placeholder="Regisztrált e-mail-cím"
+            aria-label="Regisztrált e-mail-cím"
             required
           >
 
-          <div class="notice-block">
-          <strong>E-mailes megerősítés</strong>
-          <p>
+          <p class="code-help">
             A megadott e-mail-címre egy egyszer használatos,
             hatjegyű megerősítő kódot küldünk.
           </p>
-        </div>
-        <div id="turnstile-email" class="turnstile-placeholder"></div>
 
-        <button id="request-button" class="code-button" type="button">
-          Megerősítő kód kérése
-        </button>
+          <div id="turnstile-email" class="turnstile-placeholder"></div>
+
+          <button id="request-button" class="code-button" type="button">
+            Megerősítő kód kérése
+          </button>
+
         </section>
 
+
         <!-- 2. E-mailben kapott kód -->
+
         <section id="section-verify" class="code-section">
+
           <h2>E-mailes megerősítés</h2>
 
           <p>
@@ -331,10 +378,14 @@
           <button id="back-email" class="code-button secondary" type="button">
             Vissza
           </button>
+
         </section>
 
+
         <!-- 3. Saját kód kezelése -->
+
         <section id="section-manage" class="code-section">
+
           <h2>Saját egyéni kód</h2>
 
           <p>
@@ -342,16 +393,27 @@
             a saját egyéni kódodat.
           </p>
 
+          <div class="notice-block">
+            <strong>Fontos tudnivaló</strong>
+            <p>
+              Az egyéni kód a csúcsérintések rögzítéséhez használható.
+              Csak olyan kódot válassz, amelyet könnyen megjegyzel,
+              és amelyet telefonon is egyszerűen be tudsz gépelni.
+            </p>
+          </div>
+
           <div class="current-code">
             <small>JELENLEGI EGYÉNI KÓD</small>
             <strong id="current-code">–</strong>
           </div>
+
           <label class="code-reveal-option">
             <input id="reveal-current-code" type="checkbox">
             Kód felfedése
           </label>
 
           <div class="code-actions">
+
             <label class="code-label" for="new-code">
               Új egyéni kód
             </label>
@@ -364,12 +426,18 @@
               autocomplete="new-password"
               placeholder=""
             >
+
             <label class="code-reveal-option">
               <input id="reveal-new-code" type="checkbox">
               Beírt kód felfedése
             </label>
 
-            <p id="code-validation-message" class="code-validation-message" role="alert" aria-live="assertive"></p>
+            <p
+              id="code-validation-message"
+              class="code-validation-message"
+              role="alert"
+              aria-live="assertive"
+            ></p>
 
             <p class="code-help">
               4–12 karakter használható. A kis- és nagybetűk
@@ -388,20 +456,13 @@
             <button id="logout-button" class="code-button secondary" type="button">
               Kilépés
             </button>
+
           </div>
+
         </section>
 
         <div id="code-status" class="code-status" role="status" aria-live="polite"></div>
 
-      </div>
-
-      <div class="notice-block">
-        <strong>Fontos tudnivaló</strong>
-        <p>
-          Az egyéni kód a csúcsérintések rögzítéséhez használható.
-          Csak olyan kódot válassz, amelyet könnyen megjegyzel,
-          és amelyet telefonon is egyszerűen be tudsz gépelni.
-        </p>
       </div>
 
     </article>
@@ -422,6 +483,7 @@
     const TURNSTILE_SITEKEY =
       "0x4AAAAAAG85k260n5IBIGZI";
 
+
     // =====================================================
     // ÁLLAPOT
     // =====================================================
@@ -432,6 +494,7 @@
     let currentCodeValue = "";
 
     let pendingEmail = "";
+
 
     // =====================================================
     // TURNSTILE
@@ -447,11 +510,13 @@
 
     function createTurnstileWidget(name) {
       if (!turnstileReady) return null;
+
       if (turnstileWidgets[name] !== undefined) {
         return turnstileWidgets[name];
       }
 
       const container = document.getElementById("turnstile-" + name);
+
       if (!container) {
         throw new Error("Hiányzó Turnstile konténer: " + name);
       }
@@ -461,24 +526,30 @@
         size: "normal",
         appearance: "always",
         execution: "execute",
+
         callback: function (token) {
           const resolve = turnstileCallbacks[name];
+
           if (resolve) {
             clearTimeout(resolve.timer);
             delete turnstileCallbacks[name];
             resolve(token);
           }
         },
+
         "error-callback": function () {
           const resolve = turnstileCallbacks[name];
+
           if (resolve) {
             clearTimeout(resolve.timer);
             delete turnstileCallbacks[name];
             resolve(null);
           }
         },
+
         "expired-callback": function () {
           const resolve = turnstileCallbacks[name];
+
           if (resolve) {
             clearTimeout(resolve.timer);
             delete turnstileCallbacks[name];
@@ -488,11 +559,14 @@
       });
 
       turnstileWidgets[name] = widgetId;
+
       return widgetId;
     }
 
+
     function getTurnstileToken(name) {
       return new Promise((resolve) => {
+
         if (!turnstileReady) {
           resolve(null);
           return;
@@ -500,6 +574,7 @@
 
         try {
           const widgetId = createTurnstileWidget(name);
+
           if (widgetId === null) {
             resolve(null);
             return;
@@ -509,19 +584,23 @@
             clearTimeout(safeResolve.timer);
             resolve(token);
           };
+
           safeResolve.timer = setTimeout(() => {
             delete turnstileCallbacks[name];
             safeResolve(null);
           }, 120000);
 
           turnstileCallbacks[name] = safeResolve;
+
           turnstile.reset(widgetId);
           turnstile.execute(widgetId);
+
         } catch (error) {
           resolve(null);
         }
       });
     }
+
 
     // =====================================================
     // FELÜLETI SEGÉDFÜGGVÉNYEK
@@ -533,6 +612,7 @@
       });
     }
 
+
     function showStatus(message, type = "info") {
       const box = document.getElementById("code-status");
 
@@ -540,23 +620,29 @@
       box.className = "code-status " + type;
     }
 
+
     function clearStatus() {
       const box = document.getElementById("code-status");
+
       box.textContent = "";
       box.className = "code-status";
     }
+
 
     function setBusy(busy, button) {
       requestInProgress = busy;
 
       if (button) {
         button.disabled = busy;
+
         button.dataset.originalText ||= button.textContent;
+
         button.textContent = busy
           ? "Kérlek várj..."
           : button.dataset.originalText;
       }
     }
+
 
     function isSuccessful(result) {
       return !!result &&
@@ -564,21 +650,26 @@
         result.success !== false;
     }
 
+
     // =====================================================
     // WORKER KAPCSOLAT
     // =====================================================
 
     async function apiRequest(action, data = {}, button = null) {
+
       if (requestInProgress) return null;
 
       setBusy(true, button);
       clearStatus();
 
       try {
+
         // Turnstile-ellenőrzés kizárólag az első e-mail-kérésnél kell.
+
         let turnstileToken = null;
 
         if (action === "request_code") {
+
           turnstileToken = await getTurnstileToken("email");
 
           if (!turnstileToken) {
@@ -594,6 +685,7 @@
         };
 
         // A tokent csak a request_code kéréshez küldjük tovább.
+
         if (turnstileToken) {
           payload.turnstileToken = turnstileToken;
         }
@@ -622,22 +714,28 @@
         return result;
 
       } catch (error) {
+
         showStatus(
           error.message || "Kapcsolódási hiba történt.",
           "error"
         );
+
         return null;
 
       } finally {
+
         setBusy(false, button);
+
       }
     }
+
 
     // =====================================================
     // 1. MEGERŐSÍTŐ KÓD KÉRÉSE
     // =====================================================
 
     document.getElementById("request-button").addEventListener("click", async function () {
+
       const email = document.getElementById("email").value.trim().toLowerCase();
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -656,18 +754,22 @@
       if (!result) return;
 
       showSection("section-verify");
+
       showStatus(
         result.message ||
         "Ha a megadott cím szerepel a rendszerben, elküldtük a megerősítő kódot.",
         "success"
       );
+
     });
+
 
     // =====================================================
     // 2. MEGERŐSÍTŐ KÓD ELLENŐRZÉSE
     // =====================================================
 
     document.getElementById("verify-button").addEventListener("click", async function () {
+
       const code = document.getElementById("otp").value.trim();
 
       if (!/^\d{6}$/.test(code)) {
@@ -702,46 +804,79 @@
       document.getElementById("otp").value = "";
 
       showSection("section-manage");
+
       await loadMyCode();
+
     });
+
 
     // =====================================================
     // 3. SAJÁT KÓD LEKÉRÉSE
     // =====================================================
 
     function renderCurrentCode() {
+
       const output = document.getElementById("current-code");
+
       const reveal = document.getElementById("reveal-current-code").checked;
 
       if (!currentCodeValue) {
+
         output.textContent = "NINCS MÉG KÓD";
+
       } else {
+
         output.textContent = reveal
           ? currentCodeValue
           : "•".repeat(currentCodeValue.length);
+
       }
     }
+
 
     document.getElementById("reveal-current-code").addEventListener("change", renderCurrentCode);
 
+
     document.getElementById("reveal-new-code").addEventListener("change", function () {
-      document.getElementById("new-code").type = this.checked ? "text" : "password";
+
+      document.getElementById("new-code").type =
+        this.checked ? "text" : "password";
+
     });
 
+
     function hasSequentialLetters(value) {
+
       const normalized = value.toLowerCase();
+
       for (let i = 0; i <= normalized.length - 4; i++) {
+
         const part = normalized.slice(i, i + 4);
+
         if (!/^[a-z]{4}$/.test(part)) continue;
+
         const codes = [...part].map(char => char.charCodeAt(0));
-        const ascending = codes.every((code, index) => index === 0 || code === codes[index - 1] + 1);
-        const descending = codes.every((code, index) => index === 0 || code === codes[index - 1] - 1);
+
+        const ascending = codes.every(
+          (code, index) =>
+            index === 0 || code === codes[index - 1] + 1
+        );
+
+        const descending = codes.every(
+          (code, index) =>
+            index === 0 || code === codes[index - 1] - 1
+        );
+
         if (ascending || descending) return true;
+
       }
+
       return false;
     }
 
+
     async function loadMyCode() {
+
       const result = await apiRequest(
         "get_code",
         { token: sessionToken }
@@ -755,10 +890,15 @@
         "";
 
       currentCodeValue = code;
+
       renderCurrentCode();
+
       document.getElementById("reveal-current-code").checked = false;
+
       document.getElementById("new-code").value = "";
+
       document.getElementById("new-code").type = "password";
+
       document.getElementById("reveal-new-code").checked = false;
 
       showSection("section-manage");
@@ -770,46 +910,68 @@
           : "Még nincs egyéni kódod. Most igényelhetsz egyet."),
         "success"
       );
+
     }
+
 
     // =====================================================
     // 4. ÚJ KÓD MENTÉSE / MÓDOSÍTÁSA
     // =====================================================
 
     document.getElementById("new-code").addEventListener("input", function () {
+
       const message = document.getElementById("code-validation-message");
+
       message.textContent = "";
+
       message.classList.remove("visible");
+
     });
 
+
     document.getElementById("save-button").addEventListener("click", async function () {
+
       const code = document.getElementById("new-code").value;
 
       if (code.length < 4 || code.length > 12) {
+
         showStatus(
           "A kód legalább 4 és legfeljebb 12 karakter hosszú lehet.",
           "error"
         );
+
         return;
       }
 
       if (code !== code.trim() || /\s/.test(code)) {
+
         showStatus(
           "A kód nem tartalmazhat szóközt vagy más üres karaktert.",
           "error"
         );
+
         return;
       }
 
       // Könnyen kitalálható számsorok és betűsorok tiltása.
-      if (/([\d])\1{3,}/.test(code) || /(?:0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210)/.test(code) || hasSequentialLetters(code)) {
+
+      if (
+        /([\d])\1{3,}/.test(code) ||
+        /(?:0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210)/.test(code) ||
+        hasSequentialLetters(code)
+      ) {
+
         const message = document.getElementById("code-validation-message");
-        message.textContent = "Ez a kód túl könnyen kitalálható. Ne használj négy vagy több azonos számjegyet, illetve egymást követő szám- vagy betűsorozatot (például 1111, 1234, abcd vagy dcba). Válassz másik kódot!";
+
+        message.textContent =
+          "Ez a kód túl könnyen kitalálható. Ne használj négy vagy több azonos számjegyet, illetve egymást követő szám- vagy betűsorozatot (például 1111, 1234, abcd vagy dcba). Válassz másik kódot!";
+
         message.classList.add("visible");
+
         document.getElementById("new-code").focus();
+
         return;
       }
-
 
       const result = await apiRequest(
         "save_code",
@@ -823,13 +985,16 @@
       if (!result) return;
 
       await loadMyCode();
+
     });
+
 
     // =====================================================
     // 5. KÓD TÖRLÉSE
     // =====================================================
 
     document.getElementById("delete-button").addEventListener("click", async function () {
+
       const confirmed = window.confirm(
         "Biztosan törölni szeretnéd a saját egyéni kódodat?\n\n" +
         "A törlés végleges és visszavonhatatlan. " +
@@ -851,13 +1016,16 @@
       if (!result) return;
 
       await loadMyCode();
+
     });
+
 
     // =====================================================
     // 6. KILÉPÉS
     // =====================================================
 
     document.getElementById("logout-button").addEventListener("click", async function () {
+
       await apiRequest(
         "logout",
         { token: sessionToken },
@@ -871,37 +1039,58 @@
       document.getElementById("otp").value = "";
       document.getElementById("new-code").value = "";
       document.getElementById("new-code").type = "password";
+
       document.getElementById("reveal-new-code").checked = false;
+
       currentCodeValue = "";
+
       document.getElementById("reveal-current-code").checked = false;
+
       renderCurrentCode();
 
       showSection("section-email");
+
       showStatus("Sikeresen kiléptél.", "success");
+
     });
+
 
     // =====================================================
     // VISSZALÉPÉS
     // =====================================================
 
     document.getElementById("back-email").addEventListener("click", function () {
+
       document.getElementById("otp").value = "";
+
       showSection("section-email");
+
       clearStatus();
+
     });
 
-        // =====================================================
+
+    // =====================================================
     // TURNSTILE SZKRIPT BETÖLTÉSE
     // =====================================================
 
     const turnstileScript = document.createElement("script");
+
     turnstileScript.src =
       "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded";
+
     turnstileScript.async = true;
     turnstileScript.defer = true;
+
     turnstileScript.onerror = function () {
-      showStatus("A Cloudflare biztonsági ellenőrzés nem tölthető be. Ellenőrizd az internetkapcsolatot vagy a böngésző tartalomblokkolását.", "error");
+
+      showStatus(
+        "A Cloudflare biztonsági ellenőrzés nem tölthető be. Ellenőrizd az internetkapcsolatot vagy a böngésző tartalomblokkolását.",
+        "error"
+      );
+
     };
+
     document.head.appendChild(turnstileScript);
 
   </script>
