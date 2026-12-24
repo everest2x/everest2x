@@ -158,6 +158,13 @@
       font-size:.92rem;
     }
 
+   .leaderboard-not-started {
+      margin:.9rem 0 0;
+      color:#aaa;
+      font-size:.92rem;
+      font-weight:600;
+    }
+
     @media(max-width:640px) {
       .leaderboard-meta {
         align-items:flex-start;
@@ -229,7 +236,12 @@
         </div>
 
       </div>
-
+      
+      <!--
+      A kihívást el nem kezdő versenyzők számának kiírása:
+      -->
+      <p class="leaderboard-not-started" id="not-started-count"></p>
+      
       <p class="leaderboard-help">
         *Az időpont azt mutatja, mikor kérte le és töltötte be
         a böngésző a ranglista adatait.
@@ -253,8 +265,10 @@
 
       const reload =
         document.getElementById("reload-board");
+      const notStarted =
+        document.getElementById("not-started-count");
 
-      if (!container || !time || !reload) return;
+      if (!container || !time || !reload || !notStarted) return;
 
       // CSV feldolgozása, az idézőjelek és vesszők kezelésével.
       function parseCSV(text) {
@@ -328,6 +342,15 @@
         const data = rows.slice(1).filter(row =>
           row.some(cell => String(cell || "").trim() !== "")
         );
+
+        // A kihívást még el nem kezdő versenyzők száma.
+        const notStartedCount = data.filter(row => {
+          const name = (row[1] || "").trim();
+          return name !== "" && getPeakCount(row[2]) === 0;
+        }).length;
+
+        notStarted.textContent =
+          `Ebben az évadban még ${notStartedCount} versenyző nem kezdte el a kihívást.`;
 
         // ÚJ FELTÉTEL:
         // Csak legalább egy csúcsérintéssel rendelkező
