@@ -12,17 +12,6 @@
   <link rel="stylesheet" href="css/style.css?v=20261211-shared-menu">
 
   <style>
-    .leaderboard-notice {
-      margin: 0 0 1.2rem;
-      padding: .85rem 1rem;
-      border-left: 3px solid var(--accent, #f47b20);
-      border-radius: 6px;
-      background: rgba(255,255,255,.045);
-      color: #ccc;
-      font-size: .92rem;
-      line-height: 1.5;
-    }
-
     .leaderboard-meta {
       display:flex;
       flex-wrap:wrap;
@@ -40,6 +29,14 @@
       display:block;
       color:var(--accent,#f47b20);
       margin-bottom:.25rem;
+    }
+
+    /* Ranglista tájékoztató */
+    .leaderboard-notice {
+      display:block;
+      color:var(--accent,#f47b20);
+      font-weight:700;
+      margin:0 0 1rem;
     }
 
     .leaderboard-time {
@@ -204,11 +201,6 @@
 
     <article class="content-panel">
 
-      <!-- Ranglista tájékoztató -->
-      <p class="leaderboard-notice">
-        A ranglista az adott évadban legalább egy érvényes csúcsérintéssel rendelkező versenyzőket mutatja.
-      </p>
-
       <div class="leaderboard-meta" aria-live="polite">
         <div>
           <strong>A ranglista lekérésének időpontja*</strong>
@@ -224,6 +216,11 @@
           Ranglista frissítése
         </button>
       </div>
+
+      <!-- Tájékoztató a ranglista felett -->
+      <strong class="leaderboard-notice">
+        A ranglista az adott évadban legalább egy érvényes csúcsérintéssel rendelkező versenyzőket mutatja.
+      </strong>
 
       <div class="leaderboard-wrap">
 
@@ -317,13 +314,34 @@
         return cell;
       }
 
+      // Csúcsérintések számának feldolgozása.
+      function getPeakCount(value) {
+        const normalized = String(value || "")
+          .trim()
+          .replace(/\s/g, "")
+          .replace(",", ".");
+
+        const match = normalized.match(/^\d+(?:\.\d+)?/);
+
+        return match ? Number(match[0]) : 0;
+      }
+
       function renderTable(rows) {
         // Az első sor a fejléc.
         const data = rows.slice(1).filter(row =>
           row.some(cell => String(cell || "").trim() !== "")
         );
 
-        if (!data.length) {
+        // Csak az aktuális évadban legalább egy
+        // csúcsérintéssel rendelkező versenyzők maradnak.
+        const activeData = data.filter(row => {
+          const name = (row[1] || "").trim();
+          const peaks = getPeakCount(row[2]);
+
+          return name !== "" && peaks >= 1;
+        });
+
+        if (!activeData.length) {
           container.innerHTML =
             '<div class="leaderboard-empty">Jelenleg nincs megjeleníthető versenyző.</div>';
           return;
@@ -350,14 +368,11 @@
 
         const tbody = document.createElement("tbody");
 
-        data.forEach(row => {
+        activeData.forEach((row, index) => {
           const distance = (row[0] || "").trim();
           const name = (row[1] || "").trim();
           const peaks = (row[2] || "").trim();
-          const rank = (row[3] || "").trim();
           const status = (row[4] || "").trim();
-
-          if (!name) return;
 
           const tr = document.createElement("tr");
 
@@ -365,8 +380,9 @@
             tr.classList.add("completed");
           }
 
+          // A helyezés újraszámolása a szűrt listában.
           tr.appendChild(
-            makeCell("td", rank, "leaderboard-rank")
+            makeCell("td", String(index + 1) + ".", "leaderboard-rank")
           );
 
           tr.appendChild(
