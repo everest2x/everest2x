@@ -1,0 +1,906 @@
+
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Az Everest2X digitális oklevelének biztonságos letöltése.">
+  <title>Oklevélnyomtatás – Everest2X</title>
+
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261226-certificate1">
+
+  <style>
+    .certificate-card {
+      max-width: 650px;
+      margin: 28px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0 8px 30px #20232612;
+    }
+
+    .certificate-card h2 {
+      margin-top: 0;
+    }
+
+    .certificate-field {
+      display: block;
+      width: 100%;
+      margin: 9px 0 18px;
+      padding: 14px 15px;
+      border: 1px solid #d5d7d8;
+      border-radius: 4px;
+      background: #fafafa;
+      color: #252a2d;
+      font: 600 16px 'Montserrat', sans-serif;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .certificate-field:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px #f47b201c;
+    }
+
+    .certificate-label {
+      display: block;
+      color: #343a3e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .certificate-help {
+      margin: -7px 0 20px !important;
+      color: #777e82;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .certificate-highlight {
+      margin: 15px 0 22px;
+      padding: 15px 17px;
+      border-left: 4px solid var(--orange);
+      border-radius: 3px;
+      background: #fff4e9;
+      color: #343a3e;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .certificate-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 49px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 3px;
+      color: #fff;
+      background: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .certificate-button:hover {
+      background: #ff8b32;
+      transform: translateY(-2px);
+    }
+
+    .certificate-button:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .certificate-button.secondary {
+      margin-top: 10px;
+      color: #343a3e;
+      background: #e9ebec;
+    }
+
+    .certificate-button.secondary:hover {
+      background: #dce0e1;
+    }
+
+    .certificate-status {
+      display: none;
+      margin: 20px 0 0;
+      padding: 15px 17px;
+      border-left: 4px solid var(--orange);
+      border-radius: 3px;
+      background: #fff4e9;
+      color: #343a3e;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .certificate-status.success {
+      display: block;
+      border-color: #27844b;
+      background: #edf8f0;
+    }
+
+    .certificate-status.error {
+      display: block;
+      border-color: #bd3930;
+      background: #fff0ef;
+    }
+
+    .certificate-status.info {
+      display: block;
+    }
+
+    .certificate-section {
+      display: none;
+    }
+
+    .certificate-section.active {
+      display: block;
+    }
+
+    .certificate-download-link {
+      display: none;
+      margin-top: 15px;
+      color: #d96517;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
+    .certificate-download-link.visible {
+      display: inline-block;
+    }
+
+    .turnstile-placeholder {
+      min-height: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .certificate-card {
+        padding: 21px 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+
+  <header class="mobile-header">
+    <a class="mobile-brand" href="index.html" aria-label="Everest2X – főoldal">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X logó">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Menü megnyitása"
+      aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-backdrop" hidden></div>
+
+  <aside class="sidebar" id="site-nav" aria-label="Fő navigáció">
+    <a class="sidebar-brand" href="index.html">
+      <img src="images/logo/everest2x_logo.png" alt="Everest2X">
+      <span class="brand-name">EVEREST<span class="brand-x">2X</span></span>
+      <span class="brand-tagline">Egy év, egy hegy.</span>
+    </a>
+
+    <div class="nav-heading">FELFEDEZÉS</div>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Kezdőlap</a>
+      <a class="nav-link" href="turaleiras.html"><span class="nav-icon">⌁</span> Túraleírás</a>
+      <a class="nav-link" href="alkalmazas.html"><span class="nav-icon">▣</span> Alkalmazás letöltése/telepítése</a>
+      <a class="nav-link nav-cta" href="regisztracio.html"><span class="nav-icon">＋</span> Regisztráció</a>
+      <a class="nav-link active" href="oklevel.html" aria-current="page"><span class="nav-icon">▤</span> Oklevélnyomtatás</a>
+      <a class="nav-link" href="reszidok.html"><span class="nav-icon">◷</span> Pro tipp - részidők</a>
+      <a class="nav-link" href="rendszerkovetelmeny.html"><span class="nav-icon">⚙</span> Rendszerkövetelmény</a>
+      <a class="nav-link" href="ranglista.html"><span class="nav-icon">☷</span> Ranglista</a>
+      <a class="nav-link" href="eredmenyek-2026.html"><span class="nav-icon">↗</span> Eredmények-2026</a>
+
+      <div class="nav-divider"></div>
+
+      <a class="nav-link" href="adatkezeles.html"><span class="nav-icon">⌑</span> Adatkezelési tájékoztató</a>
+      <a class="nav-link" href="gyik.html"><span class="nav-icon">?</span> GyIK</a>
+      <a class="nav-link" href="kapcsolat.html"><span class="nav-icon">✉</span> Kapcsolat</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="sidebar-season">2027-ES ÉVAD</span>
+      <span class="sidebar-motto">A csúcs nem vár. Indulj el!</span>
+    </div>
+  </aside>
+
+  <main id="main" class="main-content content-page">
+
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow"><span></span> ELISMERÉS A TELJESÍTMÉNYÉRT</p>
+        <h1>OKLEVÉLNYOMTATÁS</h1>
+        <p>A sikered emléke – digitális oklevél formájában.</p>
+      </div>
+    </div>
+
+    <article class="content-panel">
+
+      <h2>🏆 Oklevélnyomtatás otthon</h2>
+
+      <p class="lead">
+        🌳 Hogy a kihívás 100%-ban ingyenes maradhasson és a környezetet
+        se terheljük felesleges nyomtatással, az elismerést digitális PDF
+        oklevélként kapod meg. Így azonnal, prémium minőségben rögzítheted
+        a sikeredet, és pontosan olyan formában nyomtathatod ki magadnak,
+        amilyenre a büszkeségfaladon a leginkább vágysz!
+      </p>
+
+      <div class="notice-block">
+        <p>
+          📜 Az okleveled a teljesítés után válik letölthetővé.
+          Ehhez az alábbiakban a regisztrációkor megadott e-mail-címeddel
+          kell azonosítanod magad.
+        </p>
+      </div>
+
+      <div class="certificate-card">
+
+        <!-- 1. E-mail megadása -->
+        <section id="section-email" class="certificate-section active">
+
+          <h2>Azonosítás</h2>
+
+          <p>
+            Az oklevél letöltéséhez először az Everest2X rendszerben
+            regisztrált e-mail-címeddel kell azonosítanod magad.
+          </p>
+
+          <label class="certificate-label" for="email">
+            Regisztrált e-mail-cím
+          </label>
+
+          <input
+            id="email"
+            class="certificate-field"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="pelda@email.hu"
+            required
+          >
+
+          <p class="certificate-help">
+            A rendszer erre a címre küld egy egyszer használatos,
+            hatjegyű megerősítő kódot.
+          </p>
+
+          <button id="request-button" class="certificate-button" type="button">
+            Megerősítő kód kérése
+          </button>
+
+        </section>
+
+        <!-- 2. E-mailben kapott kód -->
+        <section id="section-verify" class="certificate-section">
+
+          <h2>E-mailes megerősítés</h2>
+
+          <p>
+            Ha a megadott cím szerepel a versenyzői adatbázisban,
+            elküldtük a megerősítő kódot.
+          </p>
+
+          <label class="certificate-label" for="otp">
+            Hatjegyű megerősítő kód
+          </label>
+
+          <input
+            id="otp"
+            class="certificate-field"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            placeholder="000000"
+          >
+
+          <p class="certificate-help">
+            A kód 10 percig érvényes, és csak egyszer használható fel.
+          </p>
+
+          <button id="verify-button" class="certificate-button" type="button">
+            Azonosítás
+          </button>
+
+          <button id="back-email" class="certificate-button secondary" type="button">
+            Vissza
+          </button>
+
+        </section>
+
+        <!-- 3. Oklevél letöltése -->
+        <section id="section-certificate" class="certificate-section">
+
+          <h2>Azonosítás sikeres!</h2>
+
+          <div class="certificate-highlight">
+            <strong>🏆 Már csak egy lépés van hátra!</strong><br>
+            Kérd le az okleveledet az alábbi gombbal.
+          </div>
+
+          <button id="download-button" class="certificate-button" type="button">
+            📜 OKLEVÉL LETÖLTÉSE
+          </button>
+
+          <a
+            id="certificate-link"
+            class="certificate-download-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Oklevél megnyitása
+          </a>
+
+          <button id="logout-button" class="certificate-button secondary" type="button">
+            Kilépés
+          </button>
+
+        </section>
+
+        <div
+          id="certificate-status"
+          class="certificate-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </div>
+
+      <p>
+        📅 A 2026-os okleveled 2027. január 31-ig tölthető le.
+        Ezt követően az előző évi oklevél egyénileg, e-mailben kérhető.
+      </p>
+
+      <p>
+        Az oklevelet ajánlott <strong>színes nyomtatóval</strong>
+        nyomtatni, mert a következő években eltérő színárnyalatok lesznek.
+      </p>
+
+      <div class="notice-block warning">
+        <p>
+          Amennyiben nem jelenik meg a PDF, engedélyezd a felugró
+          ablakokat ehhez az oldalhoz a böngészőben.
+        </p>
+      </div>
+
+    </article>
+
+    <footer class="site-footer">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+      <span>© 2027 Everest2X · Egy év, egy hegy.</span>
+      <a href="adatkezeles.html">Adatkezelési tájékoztató</a>
+    </footer>
+
+  </main>
+
+  <div id="turnstile-container" class="turnstile-placeholder"></div>
+
+  <script>
+    "use strict";
+
+    // =====================================================
+    // KONFIGURÁCIÓ
+    // =====================================================
+
+    const WORKER_URL =
+      "https://everest2x-custom-code.balogattila-mail.workers.dev";
+
+    const TURNSTILE_SITEKEY =
+      "0x4AAAAAAG85k260n5IBIGZI";
+
+    // =====================================================
+    // ÁLLAPOT
+    // =====================================================
+
+    let turnstileWidgetId = null;
+    let turnstileReady = false;
+    let turnstileCallback = null;
+
+    let pendingEmail = "";
+    let sessionToken = "";
+    let requestInProgress = false;
+
+    // =====================================================
+    // TURNSTILE
+    // =====================================================
+
+    window.onTurnstileLoaded = function () {
+
+      turnstileWidgetId = turnstile.render(
+        "#turnstile-container",
+        {
+          sitekey: TURNSTILE_SITEKEY,
+          size: "invisible",
+
+          callback: function (token) {
+            if (turnstileCallback) {
+              const callback = turnstileCallback;
+              turnstileCallback = null;
+              callback(token);
+            }
+          },
+
+          "error-callback": function () {
+            if (turnstileCallback) {
+              const callback = turnstileCallback;
+              turnstileCallback = null;
+              callback(null);
+            }
+          },
+
+          "expired-callback": function () {
+            if (turnstileCallback) {
+              const callback = turnstileCallback;
+              turnstileCallback = null;
+              callback(null);
+            }
+          }
+        }
+      );
+
+      turnstileReady = true;
+    };
+
+    function getTurnstileToken() {
+
+      return new Promise((resolve) => {
+
+        if (!turnstileReady || turnstileWidgetId === null) {
+          resolve(null);
+          return;
+        }
+
+        turnstileCallback = resolve;
+
+        try {
+          turnstile.reset(turnstileWidgetId);
+          turnstile.execute(turnstileWidgetId);
+
+        } catch (error) {
+          turnstileCallback = null;
+          resolve(null);
+        }
+      });
+    }
+
+    // =====================================================
+    // FELÜLETI SEGÉDFÜGGVÉNYEK
+    // =====================================================
+
+    function showSection(id) {
+
+      document.querySelectorAll(".certificate-section")
+        .forEach(section => {
+          section.classList.toggle(
+            "active",
+            section.id === id
+          );
+        });
+    }
+
+    function showStatus(message, type = "info") {
+
+      const box = document.getElementById("certificate-status");
+
+      box.textContent = message;
+      box.className = "certificate-status " + type;
+    }
+
+    function clearStatus() {
+
+      const box = document.getElementById("certificate-status");
+
+      box.textContent = "";
+      box.className = "certificate-status";
+    }
+
+    function setBusy(busy, button) {
+
+      requestInProgress = busy;
+
+      if (button) {
+
+        button.disabled = busy;
+
+        if (!button.dataset.originalText) {
+          button.dataset.originalText = button.textContent;
+        }
+
+        button.textContent = busy
+          ? "Kérlek várj..."
+          : button.dataset.originalText;
+      }
+    }
+
+    // =====================================================
+    // WORKER KAPCSOLAT
+    // =====================================================
+
+    async function apiRequest(action, data = {}, button = null) {
+
+      if (requestInProgress) return null;
+
+      setBusy(true, button);
+      clearStatus();
+
+      try {
+
+        const payload = {
+          action,
+          ...data
+        };
+
+        // Turnstile kizárólag az első e-mail-kérésnél szükséges.
+        if (action === "request_code") {
+
+          const turnstileToken = await getTurnstileToken();
+
+          if (!turnstileToken) {
+            throw new Error(
+              "A biztonsági ellenőrzés nem sikerült. Kérlek próbáld újra."
+            );
+          }
+
+          payload.turnstileToken = turnstileToken;
+        }
+
+        const response = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload),
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            "A szerver nem tudta feldolgozni a kérést."
+          );
+        }
+
+        const result = await response.json();
+
+        if (!result || result.success !== true) {
+          throw new Error(
+            result?.message || "A művelet nem sikerült."
+          );
+        }
+
+        return result;
+
+      } catch (error) {
+
+        showStatus(
+          error.message || "Kapcsolódási hiba történt.",
+          "error"
+        );
+
+        return null;
+
+      } finally {
+
+        setBusy(false, button);
+      }
+    }
+
+    // =====================================================
+    // 1. MEGERŐSÍTŐ KÓD KÉRÉSE
+    // =====================================================
+
+    document.getElementById("request-button")
+      .addEventListener("click", async function () {
+
+        const email = document.getElementById("email")
+          .value.trim().toLowerCase();
+
+        if (
+          !email ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) {
+          showStatus(
+            "Kérlek, adj meg egy érvényes e-mail-címet.",
+            "error"
+          );
+          return;
+        }
+
+        pendingEmail = email;
+
+        const result = await apiRequest(
+          "request_code",
+          { email },
+          this
+        );
+
+        if (!result) return;
+
+        document.getElementById("otp").value = "";
+
+        showSection("section-verify");
+
+        showStatus(
+          result.message ||
+          "Ha a megadott cím szerepel a rendszerben, elküldtük a megerősítő kódot.",
+          "success"
+        );
+      });
+
+    // =====================================================
+    // 2. MEGERŐSÍTŐ KÓD ELLENŐRZÉSE
+    // =====================================================
+
+    document.getElementById("verify-button")
+      .addEventListener("click", async function () {
+
+        const code = document.getElementById("otp")
+          .value.trim();
+
+        if (!/^\d{6}$/.test(code)) {
+          showStatus(
+            "Hatjegyű megerősítő kódot adj meg.",
+            "error"
+          );
+          return;
+        }
+
+        const result = await apiRequest(
+          "verify_code",
+          {
+            email: pendingEmail,
+            code
+          },
+          this
+        );
+
+        if (!result) return;
+
+        sessionToken = result.token || "";
+
+        if (!sessionToken) {
+          showStatus(
+            "Az azonosítás sikerült, de nem érkezett munkamenet-azonosító. Kérlek próbáld újra.",
+            "error"
+          );
+          return;
+        }
+
+        document.getElementById("otp").value = "";
+
+        showSection("section-certificate");
+
+        showStatus(
+          "Sikeres azonosítás! Most már lekérheted az okleveledet.",
+          "success"
+        );
+      });
+
+    // =====================================================
+    // 3. OKLEVÉL LEKÉRÉSE ÉS MEGNYITÁSA
+    // =====================================================
+
+    document.getElementById("download-button")
+      .addEventListener("click", async function () {
+
+        // Az üres ablakot még a hálózati kérés előtt megnyitjuk,
+        // hogy a böngésző ne blokkolja a PDF megjelenítését.
+        const certificateWindow = window.open(
+          "about:blank",
+          "_blank"
+        );
+
+        const link = document.getElementById("certificate-link");
+
+        link.classList.remove("visible");
+        link.removeAttribute("href");
+
+        const result = await apiRequest(
+          "get_certificate",
+          {
+            token: sessionToken
+          },
+          this
+        );
+
+        if (!result) {
+
+          if (certificateWindow) {
+            certificateWindow.close();
+          }
+
+          return;
+        }
+
+        if (!result.url) {
+
+          if (certificateWindow) {
+            certificateWindow.close();
+          }
+
+          showStatus(
+            "Az oklevél hivatkozása nem érkezett meg.",
+            "error"
+          );
+
+          return;
+        }
+
+        // Csak biztonságos HTTPS-hivatkozást fogadunk el.
+        let certificateUrl;
+
+        try {
+
+          certificateUrl = new URL(result.url);
+
+          if (certificateUrl.protocol !== "https:") {
+            throw new Error("Érvénytelen hivatkozás.");
+          }
+
+        } catch (error) {
+
+          if (certificateWindow) {
+            certificateWindow.close();
+          }
+
+          showStatus(
+            "Az oklevél hivatkozása érvénytelen.",
+            "error"
+          );
+
+          return;
+        }
+
+        // Ha a böngésző engedélyezte a felugró ablakot.
+        if (certificateWindow) {
+
+          certificateWindow.location.href =
+            certificateUrl.href;
+
+          showStatus(
+            "Az okleveled megnyitása folyamatban van.",
+            "success"
+          );
+
+        } else {
+
+          // Popup blokkolás esetén külön kattintható link.
+          link.href = certificateUrl.href;
+          link.classList.add("visible");
+
+          showStatus(
+            "A böngésző blokkolta az új ablakot. Kattints az alábbi linkre az okleveled megnyitásához.",
+            "info"
+          );
+        }
+      });
+
+    // =====================================================
+    // 4. KILÉPÉS
+    // =====================================================
+
+    document.getElementById("logout-button")
+      .addEventListener("click", async function () {
+
+        const token = sessionToken;
+
+        await apiRequest(
+          "logout",
+          { token },
+          this
+        );
+
+        sessionToken = "";
+        pendingEmail = "";
+
+        document.getElementById("email").value = "";
+        document.getElementById("otp").value = "";
+
+        const link = document.getElementById("certificate-link");
+        link.classList.remove("visible");
+        link.removeAttribute("href");
+
+        showSection("section-email");
+
+        showStatus(
+          "Sikeresen kiléptél.",
+          "success"
+        );
+      });
+
+    // =====================================================
+    // 5. VISSZALÉPÉS
+    // =====================================================
+
+    document.getElementById("back-email")
+      .addEventListener("click", function () {
+
+        document.getElementById("otp").value = "";
+
+        showSection("section-email");
+        clearStatus();
+      });
+
+  </script>
+
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoaded"
+    async defer>
+  </script>
+
+  <script>
+    // =====================================================
+    // MOBILMENÜ
+    // =====================================================
+
+    (() => {
+
+      const toggle = document.querySelector(".menu-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      const backdrop = document.querySelector(".nav-backdrop");
+
+      const closeMenu = () => {
+
+        sidebar.classList.remove("is-open");
+        backdrop.hidden = true;
+
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Menü megnyitása");
+
+        document.body.classList.remove("menu-open");
+      };
+
+      toggle.addEventListener("click", () => {
+
+        const opening =
+          !sidebar.classList.contains("is-open");
+
+        sidebar.classList.toggle("is-open", opening);
+        backdrop.hidden = !opening;
+
+        toggle.setAttribute(
+          "aria-expanded",
+          String(opening)
+        );
+
+        toggle.setAttribute(
+          "aria-label",
+          opening ? "Menü bezárása" : "Menü megnyitása"
+        );
+
+        document.body.classList.toggle("menu-open", opening);
+      });
+
+      backdrop.addEventListener("click", closeMenu);
+
+      sidebar.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
