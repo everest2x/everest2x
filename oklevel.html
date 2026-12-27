@@ -556,6 +556,9 @@
           /csak teljesítés után/i.test(errorMessage)
         ) {
           window.alert(errorMessage);
+          // Az OK gomb megnyomása után is maradjon látható
+          // a figyelmeztetés az oldalon.
+          showStatus(errorMessage, "error");
         } else {
           showStatus(errorMessage, "error");
         }
