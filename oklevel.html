@@ -547,10 +547,18 @@
 
       } catch (error) {
 
-        showStatus(
-          error.message || "Kapcsolódási hiba történt.",
-          "error"
-        );
+        const errorMessage = error.message || "Kapcsolódási hiba történt.";
+
+        // A nem teljesített kihívásról jól látható, OK-val bezárható
+        // böngészőablakban tájékoztatjuk a versenyzőt.
+        if (
+          action === "get_certificate" &&
+          /csak teljesítés után/i.test(errorMessage)
+        ) {
+          window.alert(errorMessage);
+        } else {
+          showStatus(errorMessage, "error");
+        }
 
         return null;
 
@@ -658,18 +666,13 @@
     document.getElementById("download-button")
       .addEventListener("click", async function () {
 
-        // Az üres ablakot még a hálózati kérés előtt megnyitjuk,
-        // hogy a böngésző ne blokkolja a PDF megjelenítését.
-        const certificateWindow = window.open(
-          "about:blank",
-          "_blank"
-        );
-
         const link = document.getElementById("certificate-link");
 
         link.classList.remove("visible");
         link.removeAttribute("href");
 
+        // Először ellenőrizzük a jogosultságot. Sikertelen lekérésnél
+        // nem nyitunk meg üres böngészőlapot.
         const result = await apiRequest(
           "get_certificate",
           {
@@ -678,20 +681,9 @@
           this
         );
 
-        if (!result) {
-
-          if (certificateWindow) {
-            certificateWindow.close();
-          }
-
-          return;
-        }
+        if (!result) return;
 
         if (!result.url) {
-
-          if (certificateWindow) {
-            certificateWindow.close();
-          }
 
           showStatus(
             "Az oklevél hivatkozása nem érkezett meg.",
@@ -714,10 +706,6 @@
 
         } catch (error) {
 
-          if (certificateWindow) {
-            certificateWindow.close();
-          }
-
           showStatus(
             "Az oklevél hivatkozása érvénytelen.",
             "error"
@@ -726,11 +714,15 @@
           return;
         }
 
-        // Ha a böngésző engedélyezte a felugró ablakot.
-        if (certificateWindow) {
+        // Csak sikeres jogosultságellenőrzés után próbáljuk megnyitni.
+        // A hálózati kérés miatt a böngésző blokkolhatja az új lapot;
+        // ilyen esetben az alábbi kattintható hivatkozás használható.
+        const certificateWindow = window.open(
+          certificateUrl.href,
+          "_blank"
+        );
 
-          certificateWindow.location.href =
-            certificateUrl.href;
+        if (certificateWindow) {
 
           showStatus(
             "Az okleveled megnyitása folyamatban van.",
@@ -739,7 +731,6 @@
 
         } else {
 
-          // Popup blokkolás esetén külön kattintható link.
           link.href = certificateUrl.href;
           link.classList.add("visible");
 
