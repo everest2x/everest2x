@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Everest2X belső alkalmazásgyűjtő oldal.">
+  <title>Alkalmazások – Everest2X</title>
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261211-shared-menu">
+  <style>
+    .apps-intro { margin-bottom: 30px; }
+    .apps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:22px; }
+    .app-card { display:flex; flex-direction:column; min-width:0; padding:24px; color:#fff; background:#292f33; border-top:3px solid var(--orange,#f47b20); border-radius:5px; box-shadow:0 10px 28px #00000012; }
+    .app-card h3 { margin:0 0 9px; padding:0; border:0; color:#fff; font:700 27px/1.1 'Barlow Condensed',sans-serif; }
+    .app-card p { min-height:48px; margin:0 0 18px; color:#c6cbce; font-size:13px; line-height:1.6; }
+    .app-card-body { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:auto; }
+    .app-qr { display:flex; align-items:center; justify-content:center; width:132px; height:132px; flex:0 0 132px; padding:8px; background:#fff; border-radius:4px; }
+    .app-qr img { display:block; width:116px; height:116px; }
+    .app-qr canvas { max-width:100%; max-height:100%; }
+    .app-actions { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:12px; }
+    .app-actions .primary-button { justify-content:center; width:100%; gap:10px; padding:13px 12px; font-size:9px; }
+    .app-hint { color:#9da5a9; font-size:11px; line-height:1.45; }
+    .apps-private-note { margin-top:28px; padding:15px 18px; color:#4b5357; background:#f1f2f2; border-left:3px solid var(--orange,#f47b20); font-size:12px; line-height:1.65; }
+    @media(max-width:600px) {
+      .app-card { padding:19px; }
+      .app-card p { min-height:0; }
+      .app-card-body { align-items:flex-start; gap:12px; }
+      .app-qr { width:112px; height:112px; flex-basis:112px; }
+      .app-qr img { width:96px; height:96px; }
+      .app-actions .primary-button { font-size:8px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <div id="site-menu"></div>
+
+  <main id="main" class="main-content content-page">
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow"><span></span> BELSŐ HASZNÁLATRA</p>
+        <h1>ALKALMAZÁSOK</h1>
+        <p>Everest2X · Webalkalmazások és kezelőfelületek</p>
+      </div>
+    </div>
+
+    <section class="content-panel">
+      <div class="apps-intro">
+        <h2>Alkalmazásközpont</h2>
+        <p class="lead">Az Everest2X rendszerhez tartozó webalkalmazások egy helyen. Válaszd ki a megnyitni kívánt felületet, vagy olvasd be a hozzá tartozó QR-kódot.</p>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card">
+          <h3>Everest2X fő alkalmazás</h3>
+          <p>A kihívás résztvevői számára készült fő alkalmazás: pontérintések rögzítése, ranglista és egyéni statisztikák.</p>
+          <div class="app-card-body">
+            <div class="app-qr" id="qr-main" aria-label="QR-kód az Everest2X fő alkalmazáshoz"></div>
+            <div class="app-actions">
+              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+              <span class="app-hint">QR-kód beolvasása telefonnal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <h3>Admin alkalmazás</h3>
+          <p>Az Everest2X adminisztrációs és üzemeltetési feladataihoz.</p>
+          <div class="app-card-body">
+            <div class="app-qr" id="qr-admin" aria-label="QR-kód az Admin alkalmazáshoz"></div>
+            <div class="app-actions">
+              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbwRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+              <span class="app-hint">QR-kód beolvasása telefonnal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <h3>Pontellenőri alkalmazás</h3>
+          <p>Az ellenőrzőpontokhoz kapcsolódó pontellenőri feladatok ellátásához.</p>
+          <div class="app-card-body">
+            <div class="app-qr" id="qr-checkpoint" aria-label="QR-kód a Pontellenőri alkalmazáshoz"></div>
+            <div class="app-actions">
+              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbwYc6ZuEVJlegtU_aVT7YFxgixTtuEM593Ci63z1csVgLVwOso-DsP46CrP8_yUWvjYlA/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+              <span class="app-hint">QR-kód beolvasása telefonnal</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="apps-private-note">
+        <strong>Megjegyzés:</strong> Ez az oldal csak a webalkalmazások elérési címeit gyűjti össze. A hozzáférési jogosultságokat az egyes alkalmazások saját ellenőrzései szabályozzák.
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>EVEREST<span class="brand-x">2X</span></span>
+      <span>© 2027 Everest2X · Egy év, egy hegy.</span>
+      <a href="adatkezeles.html">Adatkezelési tájékoztató</a>
+    </footer>
+  </main>
+
+  <script src="js/menu.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (typeof QRCode === 'undefined') return;
+      const apps = [
+        ['qr-main', 'https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec'],
+        ['qr-admin', 'https://script.google.com/macros/s/AKfycbwRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec'],
+        ['qr-checkpoint', 'https://script.google.com/macros/s/AKfycbwYc6ZuEVJlegtU_aVT7YFxgixTtuEM593Ci63z1csVgLVwOso-DsP46CrP8_yUWvjYlA/exec']
+      ];
+      apps.forEach(function (app) {
+        const target = document.getElementById(app[0]);
+        if (target) new QRCode(target, {
+          text: app[1],
+          width: 116,
+          height: 116,
+          colorDark: '#202326',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      });
+    });
+  </script>
+</body>
+</html>
