@@ -71,7 +71,19 @@
           <div class="app-card-body">
             <div class="app-qr" id="qr-admin" aria-label="QR-kód az Admin alkalmazáshoz"></div>
             <div class="app-actions">
-              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbwRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbyRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+              <span class="app-hint">QR-kód beolvasása telefonnal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <h3>TESZT app</h3>
+          <p>Az Everest2X tesztelési és ellenőrzési célokra használt alkalmazása.</p>
+          <div class="app-card-body">
+            <div class="app-qr" id="qr-test" aria-label="QR-kód a TESZT apphoz"></div>
+            <div class="app-actions">
+              <a class="primary-button" href="https://script.google.com/macros/s/AKfycbz1f_TGv_qNC46ZogNsIhh4tU7YI5k0SkL_TN1jzmK0rBqkIGnQyghWEV03j6rRdxJENg/exec" target="_blank" rel="noopener noreferrer">ALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
               <span class="app-hint">QR-kód beolvasása telefonnal</span>
             </div>
           </div>
@@ -109,7 +121,8 @@
       if (typeof QRCode === 'undefined') return;
       const apps = [
         ['qr-main', 'https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec'],
-        ['qr-admin', 'https://script.google.com/macros/s/AKfycbwRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec'],
+        ['qr-admin', 'https://script.google.com/macros/s/AKfycbyRuvlOn1xOXlXDlhYKnsuA3Y3c0_kWYRkZQ4mzwMhg1p90soKg72beEAcrDi8yEEre2g/exec'],
+        ['qr-test', 'https://script.google.com/macros/s/AKfycbz1f_TGv_qNC46ZogNsIhh4tU7YI5k0SkL_TN1jzmK0rBqkIGnQyghWEV03j6rRdxJENg/exec'],
         ['qr-checkpoint', 'https://script.google.com/macros/s/AKfycbwYc6ZuEVJlegtU_aVT7YFxgixTtuEM593Ci63z1csVgLVwOso-DsP46CrP8_yUWvjYlA/exec']
       ];
       apps.forEach(function (app) {
