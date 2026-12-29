@@ -6,14 +6,14 @@
     ["index.html", "⌂", "Kezdőlap"],
     ["turaleiras.html", "⌁", "Túraleírás"],
     ["alkalmazas.html", "▣", "Alkalmazás letöltése/telepítése<br>Regisztráció"],
+    ["rendszerkovetelmeny.html", "⚙", "Rendszerkövetelmény"],
     ["oklevel.html", "▤", "Oklevélnyomtatás"],
     ["reszidok.html", "◷", "Pro tipp - részidők"],
-    ["rendszerkovetelmeny.html", "⚙", "Rendszerkövetelmény"],
     ["ranglista.html", "☷", "Ranglista"],
     ["eredmenyek-2026.html", "↗", "Eredmények-2026"],
+    ["egyeni-kod.html", "🔑", "Egyéni kód kezelése"],
     ["adatkezeles.html", "⌑", "Adatkezelési tájékoztató"],
     ["gyik.html", "?", "GyIK"],
-    ["egyeni-kod.html", "🔑", "Egyéni kód kezelése"],
     ["kapcsolat.html", "✉", "Kapcsolat"],
     ["dokumentumtar.html", "▤", "Dokumentumtár"]
   ];
