@@ -102,6 +102,27 @@
 
   </main>
 
+
+  <!-- Közös szintemelkedés betöltése -->
+  <script>
+    window.everest2xCollectiveElevationCallback = function(data) {
+
+      const element = document.getElementById("collective-elevation");
+
+      if (!element || !data || data.error) return;
+
+      element.textContent = data.value;
+    };
+
+    const script = document.createElement("script");
+
+    script.src =
+      "https://script.google.com/macros/s/AKfycbwSvnyVYSo9ZTcbSTr1mvyS1d4-n8fPWiXK4B7FJkyhRufQh6lwSu4ySvwzmFlQdpjbBA/exec?action=collectiveElevation";
+
+    document.head.appendChild(script);
+  </script>
+
+
   <!-- Közös navigáció és csempés menü -->
   <script src="js/menu.js"></script>
 
