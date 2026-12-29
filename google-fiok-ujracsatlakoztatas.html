@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <title>Google-fiók újracsatlakoztatása – Apps Script hibaelhárítás</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #526174;
+      --blue: #1769aa;
+      --pale: #eef5fb;
+      --line: #dce4ec;
+      --warning: #fff6df;
+      --warning-line: #e7bd54;
+      --green: #eaf6ef;
+      --green-line: #78b58c;
+      --bg: #f4f7fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #202b38;
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .page { width: min(820px, calc(100% - 32px)); margin: 32px auto 56px; }
+    header {
+      background: linear-gradient(135deg, #172b4d, #245b86);
+      color: white;
+      padding: 34px 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(23,43,77,.12);
+    }
+    .eyebrow { margin: 0 0 8px; opacity: .82; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.35rem); line-height: 1.18; }
+    header p { margin: 14px 0 0; max-width: 650px; color: #e7f0f8; }
+    main { display: grid; gap: 18px; margin-top: 20px; }
+    section, .intro {
+      background: white; border: 1px solid var(--line); border-radius: 14px;
+      padding: 23px 24px; box-shadow: 0 3px 12px rgba(23,43,77,.035);
+    }
+    h2 { color: var(--ink); margin: 0 0 12px; font-size: 1.25rem; }
+    h3 { color: var(--ink); margin: 18px 0 6px; font-size: 1.02rem; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .notice {
+      background: var(--warning); border-left: 4px solid var(--warning-line);
+      border-radius: 8px; padding: 14px 16px; margin-top: 14px;
+    }
+    .success {
+      background: var(--green); border-left: 4px solid var(--green-line);
+      border-radius: 8px; padding: 14px 16px; margin-top: 14px;
+    }
+    ol { margin: 12px 0 0; padding-left: 1.45rem; }
+    li { padding-left: 5px; margin: 8px 0; }
+    .path {
+      display: inline-block; background: var(--pale); color: #174b75;
+      border: 1px solid #d5e5f2; border-radius: 6px; padding: 2px 7px;
+      font-weight: 600;
+    }
+    .stepno {
+      display: inline-grid; place-items: center; width: 27px; height: 27px;
+      border-radius: 50%; background: var(--blue); color: white;
+      font-weight: 700; font-size: .88rem; margin-right: 7px;
+    }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { padding-left: 0; }
+    .checklist li::before { content: "✓"; color: #23804b; font-weight: 800; margin-right: 9px; }
+    footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 18px 8px 0; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 20px, 820px); margin: 10px auto 28px; }
+      header { padding: 26px 21px; border-radius: 14px; }
+      section, .intro { padding: 19px 18px; }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      header, section, .intro { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Gyors hibaelhárítás</p>
+      <h1>Nem nyílik meg az alkalmazás a Chrome-ban?</h1>
+      <p>Ha az Apps Script-alapú alkalmazás helyett Google Drive-hibaoldal jelenik meg, miközben másik böngészőben vagy inkognitó módban működik, segíthet a Google-fiók újbóli hozzáadása a telefonhoz.</p>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h2>Mikor érdemes kipróbálni?</h2>
+        <p>Ez a megoldás akkor lehet hasznos, ha:</p>
+        <ul>
+          <li>a telefon normál Chrome-jában nem nyílik meg az alkalmazás,</li>
+          <li>helyette Google Drive-hibaoldal jelenik meg,</li>
+          <li>ugyanaz a hivatkozás másik böngészőben vagy inkognitó módban, bejelentkezés után működik.</li>
+        </ul>
+        <p class="muted">A leírás Samsung Galaxy telefonon kipróbált lépéseket mutat. Más Android-verzióknál a menüpontok neve vagy helye kissé eltérhet.</p>
+      </div>
+
+      <section>
+        <h2>1. Mielőtt elkezded</h2>
+        <div class="notice">
+          <strong>Fontos!</strong> A következő művelet a Google-fiókot csak a telefonról távolítja el, nem törli magát a Google-fiókot. A Google-fiókban tárolt levelek, Drive-fájlok és egyéb felhőadatok nem törlődnek.
+        </div>
+        <p>Előtte ellenőrizd, hogy:</p>
+        <ul class="checklist">
+          <li>tudod a Google-fiókod jelszavát;</li>
+          <li>hozzáférsz a kétlépcsős azonosításhoz (például a telefonodhoz vagy hitelesítő alkalmazásodhoz);</li>
+          <li>van internetkapcsolatod az újbóli bejelentkezéshez;</li>
+          <li>a fontos, még nem szinkronizált helyi adataidat elmented.</li>
+        </ul>
+        <p class="muted">A fiók eltávolítása után a telefonról átmenetileg eltűnhetnek az adott fiókhoz tartozó szinkronizált névjegyek, naptárak és levelek. A fiók újbóli hozzáadása és a szinkronizálás után ezek ismét megjelenhetnek.</p>
+      </section>
+
+      <section>
+        <h2>2. A Google-fiók eltávolítása a telefonról</h2>
+        <ol>
+          <li>Nyisd meg a telefon <strong>Beállítások</strong> alkalmazását.</li>
+          <li>Válaszd a <span class="path">Fiókok és biztonsági mentés</span> menüpontot.</li>
+          <li>Koppints a <span class="path">Fiókok kezelése</span> lehetőségre.</li>
+          <li>Válaszd ki azt a Google-fiókot, amellyel az alkalmazást használod.</li>
+          <li>Koppints a <span class="path">Fiók eltávolítása</span> lehetőségre, majd erősítsd meg a műveletet.</li>
+        </ol>
+        <div class="notice">
+          Ha több Google-fiók van a telefonon, ügyelj arra, hogy a megfelelő fiókot válaszd ki. Ne töröld a Google-fiókodat véglegesen; kizárólag a telefonról távolítsd el.
+        </div>
+      </section>
+
+      <section>
+        <h2>3. A telefon újraindítása</h2>
+        <ol>
+          <li>Indítsd újra a telefont.</li>
+          <li>Várd meg, amíg teljesen elindul.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>4. A Google-fiók újbóli hozzáadása</h2>
+        <ol>
+          <li>Nyisd meg a <strong>Beállítások</strong> alkalmazást.</li>
+          <li>Lépj a <span class="path">Fiókok és biztonsági mentés → Fiókok kezelése</span> menüpontra.</li>
+          <li>Válaszd a <span class="path">Fiók hozzáadása</span> lehetőséget, majd a <strong>Google</strong> lehetőséget.</li>
+          <li>Jelentkezz be ugyanazzal a Google-fiókkal, amelyet az előbb eltávolítottál.</li>
+          <li>Végezd el a kétlépcsős azonosítást, ha a Google kéri.</li>
+          <li>Várd meg, amíg a fiók hozzáadása és a kezdeti szinkronizálás befejeződik.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>5. Az alkalmazás újbóli megnyitása</h2>
+        <ol>
+          <li>Nyisd meg a Chrome-ot normál módban, ne inkognitóablakban.</li>
+          <li>Nyisd meg újra az alkalmazás eredeti hivatkozását.</li>
+          <li>Ha a Google engedélykérést jelenít meg, ellenőrizd a kért hozzáféréseket, majd engedélyezd az alkalmazás használatához szükséges jogosultságokat.</li>
+        </ol>
+        <div class="success">
+          <strong>Ha az alkalmazás elindul, a hiba elhárult.</strong> A tapasztalat szerint a telefonon tárolt Google-fiók hitelesítési állapotának frissítése megoldhatja ezt a jelenséget.
+        </div>
+      </section>
+
+      <section>
+        <h2>Ha továbbra sem működik</h2>
+        <p>Ne módosítsd az alkalmazás beállításait, és ne próbálkozz új telepítéssel. Kérj segítséget az alkalmazás üzemeltetőjétől, és írd meg:</p>
+        <ul>
+          <li>a telefon típusát és Android-verzióját;</li>
+          <li>a használt böngésző nevét és verzióját;</li>
+          <li>hogy a hiba normál módban, inkognitóban vagy mindkettőben jelentkezik-e;</li>
+          <li>hogy a fenti fiók-újracsatlakoztatás megtörtént-e.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>Útmutató Androidos telefonokhoz · A menüpontok elnevezése készülékenként eltérhet.</footer>
+  </div>
+</body>
+</html>
