@@ -302,10 +302,14 @@
 
       const maxMeters = 400000;
 
+      // Valós arány – az alsó haladási sávhoz
       const progress = Math.min(
         100,
         Math.max(0, meters / maxMeters * 100)
       );
+
+      // Nemlineáris skála – a függőleges jelzőhöz
+      const scaleProgress = Math.sqrt(progress / 100) * 100;
 
       const km = meters / 1000;
 
@@ -337,7 +341,7 @@
       const marker = document.getElementById("space-marker");
 
       if (marker) {
-        marker.style.bottom = progress + "%";
+        marker.style.bottom = scaleProgress + "%";
         marker.classList.add("is-loaded");
       }
 
