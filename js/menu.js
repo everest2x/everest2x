@@ -91,7 +91,7 @@
 
         <div class="sidebar-bottom">
           <span class="sidebar-motto">
-            Nem használunk sütiket.<br>A látogatottságot a Cloudflare Web Analytics méri teljesen anonim, személyes adatok gyűjtése nélkül.
+            A kihívás rólad szól.
           </span>
         </div>
       </aside>
