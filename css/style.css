@@ -233,3 +233,613 @@ button { font: inherit; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =====================================================
+   EVEREST2X – FÖLD ÉS ŰR KÖZÖS TELJESÍTMÉNY
+   ===================================================== */
+
+.space-progress-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background-color: #050d20;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 9, 24, .93) 0%,
+      rgba(3, 9, 24, .68) 43%,
+      rgba(3, 9, 24, .12) 100%
+    ),
+    url('../images/earth-space-background.png');
+  background-position: center, center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 65px clamp(22px, 5vw, 75px) 28px;
+}
+
+.space-progress-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 25px;
+  width: min(1200px, 100%);
+  min-height: 570px;
+  margin: 0 auto;
+}
+
+/* Bal oldali szövegek */
+
+.space-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 470px;
+}
+
+.space-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  color: #8fcaff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.space-eyebrow span {
+  width: 30px;
+  height: 2px;
+  background: #47baff;
+  box-shadow: 0 0 10px #47baff;
+}
+
+.space-copy h2 {
+  margin: 0 0 20px;
+  color: #fff;
+  font: 900 clamp(38px, 5vw, 62px)/.98
+    'Barlow Condensed', sans-serif;
+  text-shadow: 0 4px 20px #0008;
+}
+
+.space-intro {
+  max-width: 390px;
+  margin: 0 0 30px;
+  color: #d3e1f4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Nagy számokat tartalmazó üvegkártya */
+
+.space-total-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: min(100%, 410px);
+  padding: 20px 22px;
+  border: 1px solid #8ccfffaa;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #0d2849c9,
+    #07152edb
+  );
+  box-shadow:
+    0 0 24px #329fff30,
+    inset 0 0 20px #5bbaff0c;
+}
+
+.space-total-caption {
+  color: #b7d8f6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.space-total-box > strong {
+  color: #fff;
+  font: 900 clamp(29px, 4vw, 44px)/1
+    'Barlow Condensed', sans-serif;
+  text-shadow: 0 0 15px #45ff8b80;
+  overflow-wrap: anywhere;
+}
+
+.space-total-km {
+  color: #9dffbb;
+  font: 700 25px/1.1 'Barlow Condensed', sans-serif;
+}
+
+.space-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 410px;
+  margin-top: 25px;
+  color: #bde8ff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.space-message-icon {
+  flex: 0 0 auto;
+  font-size: 25px;
+}
+
+/* Jobb oldali vizuális skála */
+
+.space-visual {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  height: 570px;
+}
+
+.space-scale {
+  position: absolute;
+  inset: 30px 0 30px;
+}
+
+/* Függőleges skálavonal */
+
+.space-scale-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38%;
+  width: 3px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to top,
+    #bceaff,
+    #4bbdff 45%,
+    #9c76ff 100%
+  );
+  box-shadow:
+    0 0 9px #56bdff,
+    0 0 22px #398bff80;
+}
+
+/* Fix mérföldkövek */
+
+.space-scale-point {
+  position: absolute;
+  left: 38%;
+  display: flex;
+  align-items: center;
+  width: 60%;
+  transform: translateY(-50%);
+}
+
+.point-400 {
+  top: 0;
+}
+
+.point-100 {
+  top: 75%;
+}
+
+.point-50 {
+  top: 87.5%;
+}
+
+.point-10 {
+  top: 97.5%;
+}
+
+.point-0 {
+  top: 100%;
+}
+
+.scale-dot {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-left: -6px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2778d9;
+  box-shadow: 0 0 12px #63bfff;
+}
+
+.scale-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 20px;
+  color: #fff;
+  text-shadow: 0 2px 6px #000;
+}
+
+.scale-label strong {
+  font: 800 24px/1.1 'Barlow Condensed', sans-serif;
+  white-space: nowrap;
+}
+
+.scale-label span {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.scale-label small {
+  color: #b9d8fa;
+  font-size: 9px;
+}
+
+.iss-icon {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  font-size: 38px;
+  filter: drop-shadow(0 0 9px #8acbff);
+}
+
+/* Mozgó teljesítményjelző */
+
+.space-marker {
+  position: absolute;
+  z-index: 5;
+  left: 38%;
+  bottom: 0;
+  width: 62%;
+  height: 1px;
+  opacity: 0;
+  transform: translateY(50%);
+  transition:
+    bottom 1.5s cubic-bezier(.2, .8, .2, 1),
+    opacity .5s ease;
+  pointer-events: none;
+}
+
+.space-marker.is-loaded {
+  opacity: 1;
+}
+
+.space-marker::after {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: clamp(65px, 10vw, 125px);
+  height: 3px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #6aff9b,
+    #baffd0
+  );
+  box-shadow:
+    0 0 9px #49ff8b,
+    0 0 20px #49ff8b;
+  content: '';
+}
+
+.space-marker-dot {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0;
+  width: 31px;
+  height: 31px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #20d969;
+  box-shadow:
+    0 0 0 5px #4bff9840,
+    0 0 15px #4aff92,
+    0 0 35px #4aff92;
+  transform: translate(-45%, -50%);
+}
+
+.space-marker-glow {
+  position: absolute;
+  top: 50%;
+  left: -50px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #42ff9633,
+    transparent 70%
+  );
+  transform: translateY(-50%);
+  animation: space-pulse 2s infinite ease-in-out;
+}
+
+@keyframes space-pulse {
+  0%, 100% {
+    opacity: .4;
+    transform: translateY(-50%) scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+.space-marker-label {
+  position: absolute;
+  top: 50%;
+  left: clamp(85px, 11vw, 145px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 140px;
+  padding: 10px 15px;
+  border: 1px solid #9cffb0;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    #092b1bfa,
+    #061a14f5
+  );
+  box-shadow:
+    0 0 15px #4aff9250,
+    inset 0 0 12px #4aff9215;
+  transform: translateY(-50%);
+}
+
+.space-marker-label strong {
+  color: #a7ffbd;
+  font: 900 27px/1 'Barlow Condensed', sans-serif;
+  white-space: nowrap;
+}
+
+.space-marker-label span {
+  color: #e3ffeb;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Alsó haladási sáv */
+
+.space-bottom {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(50px, 1fr) auto;
+  align-items: center;
+  gap: 17px;
+  width: min(1200px, 100%);
+  margin: 20px auto 0;
+  padding: 14px 18px;
+  border: 1px solid #a2d8ff80;
+  border-radius: 12px;
+  background: #071a30d9;
+  box-shadow: 0 0 18px #42aaff24;
+}
+
+.space-bottom-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #a9d8ff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.space-bottom-label strong {
+  color: #fff;
+  font: 800 21px 'Barlow Condensed', sans-serif;
+}
+
+.space-progress-bar {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid #b6dfff;
+  border-radius: 20px;
+  background: #020b19;
+}
+
+.space-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #31baff, #52ff91);
+  box-shadow: 0 0 12px #4aff92;
+  transition: width 1.5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.space-progress-percent {
+  min-width: 45px;
+  color: #a6ffbd;
+  font: 800 20px 'Barlow Condensed', sans-serif;
+  text-align: right;
+}
+
+/* Tablet és mobil */
+
+@media (max-width: 1024px) {
+
+  .space-progress-section {
+    padding: 45px 22px 22px;
+    background-position: center, center bottom;
+  }
+
+  .space-progress-inner {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .space-copy {
+    max-width: 100%;
+  }
+
+  .space-copy h2 {
+    font-size: clamp(38px, 9vw, 55px);
+  }
+
+  .space-intro {
+    max-width: 500px;
+  }
+
+  .space-total-box {
+    width: min(100%, 430px);
+  }
+
+  .space-visual {
+    height: 540px;
+    width: 100%;
+  }
+
+  .space-scale {
+    inset: 20px 0 25px;
+  }
+
+  .space-scale-line,
+  .space-scale-point,
+  .space-marker {
+    left: 32%;
+  }
+
+  .space-marker {
+    width: 68%;
+  }
+
+  .space-scale-point {
+    width: 68%;
+  }
+
+  .space-marker-label {
+    left: clamp(75px, 17vw, 145px);
+  }
+
+  .space-bottom {
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px;
+  }
+
+}
+
+/* Keskeny mobiltelefon */
+
+@media (max-width: 480px) {
+
+  .space-progress-section {
+    padding: 36px 15px 18px;
+  }
+
+  .space-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .space-copy h2 {
+    font-size: 42px;
+  }
+
+  .space-intro {
+    font-size: 12px;
+  }
+
+  .space-total-box {
+    padding: 16px;
+  }
+
+  .space-total-box > strong {
+    font-size: 34px;
+  }
+
+  .space-visual {
+    height: 460px;
+  }
+
+  .space-scale {
+    inset: 18px 0 25px;
+  }
+
+  .space-scale-line,
+  .space-scale-point,
+  .space-marker {
+    left: 24%;
+  }
+
+  .space-scale-point {
+    width: 76%;
+  }
+
+  .space-marker {
+    width: 76%;
+  }
+
+  .scale-label {
+    margin-left: 12px;
+  }
+
+  .scale-label strong {
+    font-size: 21px;
+  }
+
+  .scale-label span {
+    font-size: 10px;
+  }
+
+  .iss-icon {
+    right: -3px;
+    font-size: 27px;
+  }
+
+  .space-marker-label {
+    left: 72px;
+    min-width: 110px;
+    padding: 8px 10px;
+  }
+
+  .space-marker-label strong {
+    font-size: 23px;
+  }
+
+  .space-marker-label span {
+    font-size: 9px;
+  }
+
+  .space-marker::after {
+    width: 55px;
+  }
+
+  .space-bottom {
+    grid-template-columns: auto minmax(30px, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .space-bottom-label {
+    font-size: 8px;
+  }
+
+  .space-bottom-label strong {
+    font-size: 18px;
+  }
+
+  .space-progress-percent {
+    min-width: 35px;
+    font-size: 17px;
+  }
+
+}
+
+/* Animáció kikapcsolása, ha a felhasználó ezt kéri */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .space-marker,
+  .space-progress-fill {
+    transition: none;
+  }
+
+  .space-marker-glow {
+    animation: none;
+  }
+
+}
