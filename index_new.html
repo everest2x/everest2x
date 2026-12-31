@@ -337,7 +337,7 @@
       const marker = document.getElementById("space-marker");
 
       if (marker) {
-        marker.style.setProperty("--progress", progress);
+        marker.style.bottom = progress + "%";
         marker.classList.add("is-loaded");
       }
 
