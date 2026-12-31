@@ -91,7 +91,7 @@
 
         <div class="sidebar-bottom">
           <span class="sidebar-motto">
-            A csúcs nem vár. Indulj el!
+            Nm használunk sütiket. A látogatottságot a Cloudflare Web Analytics méri teljesen anonim, személyes adatok gyűjtése nélkül.
           </span>
         </div>
       </aside>
