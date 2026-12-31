@@ -22,9 +22,7 @@
         © ${yearText} Everest2X · Egy év, egy hegy.
       </span>
 
-      <a href="adatkezeles.html">
-        Adatkezelési tájékoztató
-      </a>
+      Nem használunk sütiket. A látogatottságot a Cloudflare Web Analytics méri teljesen anonim, személyes adatok gyűjtése nélkül.
 
     </footer>
   `;
