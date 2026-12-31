@@ -219,27 +219,6 @@
 
       </div>
 
-
-      <!-- Alsó összesítő -->
-
-      <div class="space-bottom">
-
-        <div class="space-bottom-label">
-          <span>FÖLD</span>
-          <strong>400 km</strong>
-          <span>ISS</span>
-        </div>
-
-        <div class="space-progress-bar">
-          <div class="space-progress-fill"
-               id="space-progress-fill"></div>
-        </div>
-
-        <strong class="space-progress-percent"
-                id="space-progress-percent">0%</strong>
-
-      </div>
-
     </section>
 
 
@@ -328,13 +307,11 @@
       const totalKm = document.getElementById("space-elevation-km");
       const markerKm = document.getElementById("space-marker-km");
       const markerMeter = document.getElementById("space-marker-meter");
-      const percent = document.getElementById("space-progress-percent");
-
+     
       if (totalValue) totalValue.textContent = formattedMeters;
       if (totalKm) totalKm.textContent = "= " + formattedKm;
       if (markerKm) markerKm.textContent = formattedKm;
       if (markerMeter) markerMeter.textContent = formattedMeters;
-      if (percent) percent.textContent = progress.toFixed(1).replace(".", ",") + "%";
 
 
       // Függőleges jelző pozíciója
@@ -344,15 +321,6 @@
         marker.style.bottom = scaleProgress + "%";
         marker.classList.add("is-loaded");
       }
-
-
-      // Alsó haladási sáv
-      const progressFill = document.getElementById("space-progress-fill");
-
-      if (progressFill) {
-        progressFill.style.width = progress + "%";
-      }
-
 
       // Üzenet a Kármán-vonal átlépése alapján
       const message = document.getElementById("space-message-text");
