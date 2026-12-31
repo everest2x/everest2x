@@ -416,25 +416,11 @@ button { font: inherit; }
   transform: translateY(-50%);
 }
 
-.point-400 {
-  top: 0;
-}
-
-.point-100 {
-  top: 75%;
-}
-
-.point-50 {
-  top: 87.5%;
-}
-
-.point-10 {
-  top: 97.5%;
-}
-
-.point-0 {
-  top: 100%;
-}
+.point-400 { top: 0%; }
+.point-100 { top: 50%; }
+.point-50  { top: 64.65%; }
+.point-10  { top: 84.19%; }
+.point-0   { top: 100%; }
 
 .scale-dot {
   position: relative;
@@ -840,6 +826,184 @@ button { font: inherit; }
 
   .space-marker-glow {
     animation: none;
+  }
+
+}
+
+
+/* =====================================================
+   FÖLD–ŰR – KOMPAKT MOBILNÉZET
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .space-progress-section {
+    padding: 28px 14px 15px;
+  }
+
+  .space-progress-inner {
+    gap: 8px;
+  }
+
+  .space-copy h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+  }
+
+  .space-eyebrow {
+    margin-bottom: 14px;
+    font-size: 8px;
+  }
+
+  .space-intro {
+    margin-bottom: 16px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .space-total-box {
+    width: 100%;
+    max-width: 350px;
+    padding: 13px 15px;
+    gap: 6px;
+  }
+
+  .space-total-caption {
+    font-size: 8px;
+  }
+
+  .space-total-box > strong {
+    font-size: 30px;
+  }
+
+  .space-total-km {
+    font-size: 20px;
+  }
+
+  .space-message {
+    margin-top: 12px;
+    font-size: 10px;
+  }
+
+  .space-message-icon {
+    font-size: 19px;
+  }
+
+  /* Kisebb magasságú skála */
+
+  .space-visual {
+    height: 350px;
+    margin-top: 5px;
+  }
+
+  .space-scale {
+    inset: 12px 0 18px;
+  }
+
+  .space-scale-line,
+  .space-scale-point,
+  .space-marker {
+    left: 23%;
+  }
+
+  .space-scale-point {
+    width: 77%;
+  }
+
+  .space-marker {
+    width: 77%;
+  }
+
+  .scale-dot {
+    flex-basis: 12px;
+    width: 12px;
+    height: 12px;
+    margin-left: -4px;
+    border-width: 2px;
+  }
+
+  .scale-label {
+    margin-left: 9px;
+    gap: 1px;
+  }
+
+  .scale-label strong {
+    font-size: 17px;
+  }
+
+  .scale-label span {
+    font-size: 9px;
+  }
+
+  .scale-label small {
+    font-size: 8px;
+  }
+
+  .iss-icon {
+    right: 0;
+    top: -12px;
+    font-size: 23px;
+  }
+
+  /* Aktuális pozíció jelzője */
+
+  .space-marker-dot {
+    width: 23px;
+    height: 23px;
+    border-width: 4px;
+  }
+
+  .space-marker-glow {
+    left: -35px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .space-marker::after {
+    left: 9px;
+    width: 48px;
+    height: 2px;
+  }
+
+  .space-marker-label {
+    left: 65px;
+    min-width: 105px;
+    padding: 7px 9px;
+    border-radius: 7px;
+  }
+
+  .space-marker-label strong {
+    font-size: 21px;
+  }
+
+  .space-marker-label span {
+    font-size: 8px;
+  }
+
+  /* Alsó haladási sáv */
+
+  .space-bottom {
+    grid-template-columns: auto minmax(30px, 1fr) auto;
+    gap: 7px;
+    margin-top: 5px;
+    padding: 9px;
+  }
+
+  .space-bottom-label strong {
+    font-size: 16px;
+  }
+
+  .space-bottom-label {
+    font-size: 7px;
+  }
+
+  .space-progress-bar {
+    height: 8px;
+  }
+
+  .space-progress-percent {
+    min-width: 34px;
+    font-size: 15px;
   }
 
 }
