@@ -19,10 +19,10 @@
       </span>
 
       <span>
-        © ${yearText} Everest2X · Egy év, egy hegy.
+        Nem használunk sütiket. A látogatottságot a Cloudflare Web Analytics méri teljesen anonim, személyes adatok gyűjtése nélkül.
       </span>
 
-      Nem használunk sütiket. A látogatottságot a Cloudflare Web Analytics méri teljesen anonim, személyes adatok gyűjtése nélkül.
+      © ${yearText} Everest2X · Egy év, egy hegy.
 
     </footer>
   `;
