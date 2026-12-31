@@ -91,7 +91,7 @@
 
         <div class="sidebar-bottom" align="center">
           <span class="sidebar-motto">
-            A kihívás rólad szól.
+            A kihívás rólad szól. Indulj el!
           </span>
         </div>
       </aside>
