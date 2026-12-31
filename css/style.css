@@ -1053,3 +1053,52 @@ button { font: inherit; }
   }
 
 }
+
+
+/* Mobil űrnézet kapcsoló */
+
+.space-mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  .space-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 17px;
+    margin: 0;
+    border: 1px solid #477ba5;
+    border-radius: 6px;
+    color: #fff;
+    background: #14283e;
+    font: 700 12px 'Montserrat', sans-serif;
+    cursor: pointer;
+  }
+
+  .space-mobile-toggle .toggle-arrow {
+    color: #ff9a42;
+    font-size: 19px;
+    transition: transform .25s;
+  }
+
+  .space-progress-section {
+    display: none;
+  }
+
+  .space-progress-section.is-open {
+    display: block;
+  }
+
+  .space-mobile-toggle[aria-expanded="true"] {
+    border-color: #f47b20;
+    background: #202d40;
+  }
+
+  .space-mobile-toggle[aria-expanded="true"] .toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+}
