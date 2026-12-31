@@ -89,7 +89,7 @@
 
         <nav class="main-nav">${navLinks}</nav>
 
-        <div class="sidebar-bottom">
+        <div class="sidebar-bottom" align="center">
           <span class="sidebar-motto">
             A kihívás rólad szól.
           </span>
