@@ -368,9 +368,22 @@
 
   </script>
 
+  <script>
+    (() => {
+      const button = document.getElementById("space-mobile-toggle");
+      const section = document.getElementById("space-progress");
+      if (!button || !section) return;
+      button.addEventListener("click", () => {
+        const isOpen = section.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.innerHTML = isOpen
+          ? '🚀 Űrnézet elrejtése <span class="toggle-arrow">↓</span>'
+          : '🚀 Űrnézet megjelenítése <span class="toggle-arrow">↓</span>';
+      });
+    })();
+  </script>
 
   <!-- Közös navigáció és csempés menü -->
-
   <script src="js/menu.js"></script>
 
 </body>
