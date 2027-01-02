@@ -1,140 +1,421 @@
+
 <!doctype html>
 <html lang="hu">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#202326">
-  <meta name="description" content="Az Everest2X webalkalmazás letöltése, telepítése, regisztráció és használati útmutató.">
+  <meta name="description" content="Az Everest2X webalkalmazás megnyitása, telepítése, regisztrációja és technikai használata.">
   <title>Alkalmazás letöltése és telepítése – Everest2X</title>
   <link rel="icon" href="images/logo/everest2x_logo.png">
   <link rel="stylesheet" href="css/style.css">
+
   <style>
-    .guide-image { display:block; width:min(100%, 720px); height:auto; margin:1.5rem auto; border-radius:14px; }
-    .qr-image { display:block; width:min(100%, 320px); height:auto; margin:1.25rem auto 2rem; background:#fff; padding:10px; border-radius:12px; }
-    .step-number { color:var(--accent, #f47b20); }
-    .guide-section { margin-top:2.4rem; }
-    .guide-section h3 { margin-bottom:.8rem; }
-    .guide-list li { margin-bottom:.55rem; }
-    .guide-link { overflow-wrap:anywhere; }
-    .guide-note { margin:1rem 0; }
+    .guide-image {
+      display: block;
+      width: min(100%, 720px);
+      height: auto;
+      margin: 1.5rem auto;
+      border-radius: 14px;
+    }
+
+    .qr-image {
+      display: block;
+      width: min(100%, 320px);
+      height: auto;
+      margin: 1.25rem auto 2rem;
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .step-number {
+      color: var(--accent, #f47b20);
+    }
+
+    .guide-section {
+      margin-top: 2.4rem;
+    }
+
+    .guide-section h3 {
+      margin-bottom: .8rem;
+    }
+
+    .guide-list li {
+      margin-bottom: .55rem;
+    }
+
+    .guide-link {
+      overflow-wrap: anywhere;
+    }
+
+    .guide-note {
+      margin: 1rem 0;
+    }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Ugrás a tartalomra</a>
   <div id="site-menu"></div>
 
   <main id="main" class="main-content content-page">
+
     <div class="page-banner">
       <div class="page-banner-content">
         <p class="eyebrow"><span></span> ISMERD MEG AZ ALKALMAZÁST</p>
         <h1>ALKALMAZÁS LETÖLTÉSE</h1>
-        <p>Telepítés, hozzáférések engedélyezése, használat...</p>
+        <p>Telepítés, hozzáférések engedélyezése, regisztráció és használat.</p>
       </div>
     </div>
 
     <article class="content-panel">
-      <h2>🏔️ Everest2X Kihívás – Web App</h2>
-      <p class="lead">Telepítés, hozzáférések engedélyezése, használat...</p>
-      <img class="guide-image" src="images/telepites/demo.webp" alt="Everest2X alkalmazás használati útmutató infografika" loading="lazy">
+
+      <h2>🏔️ Everest2X Kihívás – Webalkalmazás</h2>
+
+      <p class="lead">
+        Az Everest2X alkalmazásban tudod rögzíteni a csúcsérintéseidet,
+        követni a teljesítményedet, megtekinteni a ranglistát,
+        és a kihívás teljesítése után letölteni az okleveledet.
+      </p>
+
+      <img
+        class="guide-image"
+        src="images/telepites/demo.webp"
+        alt="Everest2X alkalmazás használati útmutató infografika"
+        loading="lazy"
+      >
 
       <section class="guide-section">
-        <h3><span class="step-number">1.</span> Alkalmazás megnyitása</h3>
-        <p><strong><a class="guide-link" href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec" target="_blank" rel="noopener">Kattints erre a linkre</a>, vagy olvasd be a QR kódot:</strong></p>
-        <a href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec" target="_blank" rel="noopener" aria-label="Everest2X webalkalmazás megnyitása QR-kóddal">
-          <img class="qr-image" src="images/telepites/alkalmazas_qr.webp" alt="QR-kód az Everest2X webalkalmazás megnyitásához" loading="lazy">
+        <h3>
+          <span class="step-number">1.</span>
+          Az alkalmazás megnyitása
+        </h3>
+
+        <p>
+          <strong>
+            <a
+              class="guide-link"
+              href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec"
+              target="_blank"
+              rel="noopener"
+            >
+              Kattints ide az alkalmazás megnyitásához
+            </a>,
+            vagy olvasd be az alábbi QR-kódot:
+          </strong>
+        </p>
+
+        <a
+          href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec"
+          target="_blank"
+          rel="noopener"
+          aria-label="Everest2X webalkalmazás megnyitása QR-kóddal"
+        >
+          <img
+            class="qr-image"
+            src="images/telepites/alkalmazas_qr.webp"
+            alt="QR-kód az Everest2X webalkalmazás megnyitásához"
+            loading="lazy"
+          >
         </a>
       </section>
 
       <section class="guide-section">
-        <h3><span class="step-number">2.</span> Telepítés és hozzáférés engedélyezése: (Csak egyszer kell megtenned!)</h3>
+        <h3>
+          <span class="step-number">2.</span>
+          Telepítés és hozzáférések engedélyezése
+          <span class="how-optional">Csak egyszer szükséges</span>
+        </h3>
+
         <div class="notice-block warning guide-note">
-          <p><strong>A Google belépéskor figyelmeztetést mutathat, mert az alkalmazás még nincs Google által jóváhagyva. Ez normális.</strong></p>
-          <p><strong>Az alábbi leírás alapján menj végig lépésről lépésre!</strong></p>
+          <p>
+            <strong>
+              A Google belépéskor figyelmeztetést mutathat,
+              mert az alkalmazás még nincs Google által jóváhagyva.
+              Ez az alkalmazás jelenlegi működéséből adódik.
+            </strong>
+          </p>
+          <p>
+            Az alábbi lépések alapján menj végig az engedélyezésen!
+          </p>
         </div>
+
         <ul class="guide-list">
-          <li>A link megnyitása után a megjelenő lapon nyomj a <b>REWIEW PERMISSION</b> gombra.</li>
-          <li>„A Google nem ellenőrizte...” → Nyomj legalul az <b>„Ugrás ide: Everest2X kihívás. (Nem biztonságos)”</b> linkre! (Ne nyomj a Vissza a biztonsághoz gombra!)</li>
-          <li>Bejelentkezés a(z) Everext2X kihívás szolgáltatásba”.</li>
-          <li>Jelentkezz be a saját email-eddel.</li>
-          <li>„A google engedélyezni fogja a(z) Everest2X kihívás számára...” → Nyomj a <b>Tovább</b> gombra!</li>
-          <li>„...hozzá szeretne férni a....” → <strong>Pipáld be: Összes <b>kijelölése</b></strong> Az összes legyen bepipálva! Lap alján nyomj a <b>Tovább</b> gombra!</li>
-          <li>Elindul az alkalmazás.</li>
-          <li>Ha látod az „Everest2x kihívás” feliratot, készen vagy!</li>
-          <li>Böngészőben keresd meg: Három pont → „Kezdőképernyőre”. Az így létrehozott ikont húzd könnyen elérhető helyre a kijelzőn, így bármikor egy kattintással eléred az alkalmazást. Nevezd át az ikont: „Everest2X”.</li>
+          <li>
+            A link megnyitása után a megjelenő lapon nyomj a
+            <strong>REVIEW PERMISSION</strong> gombra.
+          </li>
+          <li>
+            „A Google nem ellenőrizte...” figyelmeztetésnél
+            legalul válaszd az
+            <strong>
+              „Ugrás ide: Everest2X kihívás (nem biztonságos)”
+            </strong>
+            lehetőséget. Ne a „Vissza a biztonsághoz” gombra nyomj.
+          </li>
+          <li>
+            Jelentkezz be a saját Google-fiókoddal.
+          </li>
+          <li>
+            A megjelenő engedélykérő oldalon nyomj a
+            <strong>Tovább</strong> gombra.
+          </li>
+          <li>
+            Az engedélyeknél jelöld be az
+            <strong>Összes kijelölése</strong> lehetőséget,
+            majd az oldal alján nyomj ismét a
+            <strong>Tovább</strong> gombra.
+          </li>
+          <li>
+            Elindul az alkalmazás. Ha megjelenik az
+            „Everest2X kihívás” felirat és a fő felület,
+            készen vagy.
+          </li>
         </ul>
+
         <div class="notice-block warning guide-note">
-          <p>Az app csak a bejelentkezett email-címed kérdezi le azonosításra, a többi engedélyre az okleveled legenerálásához és az alkalmazás futtatásához van szüksége.</p>
+          <p>
+            Az alkalmazás a bejelentkezett email-címedet
+            azonosításra használja. A további engedélyekre
+            az alkalmazás működéséhez és az okleveled
+            előállításához van szükség.
+          </p>
         </div>
-        <p><strong>Jó hír: Ezeket a lépéseket nem kell többet végig csinálni.</strong></p>
-        <br>Tipp: Olvasd el lent, a „Fontos tippek”-et!
+
+        <p>
+          <strong>
+            Jó hír: ezeket a lépéseket nem kell minden alkalommal
+            újra végigcsinálnod.
+          </strong>
+        </p>
       </section>
 
       <section class="guide-section">
-        <h3><span class="step-number">3.</span> Regisztráció</h3>
-        <p class="lead">Amikor először megnyitod az appot, ellenőrzi, hogy a bejelentkezett email címmel regisztrálva vagy-e. Fontos, hogy csak „@gmail.com” végződésű emailcímmel lehet regisztrálni!</p>
+        <h3>
+          <span class="step-number">3.</span>
+          Regisztráció
+        </h3>
+
+        <p class="lead">
+          Amikor először megnyitod az alkalmazást, ellenőrzi,
+          hogy a bejelentkezett email-címmel regisztrálva vagy-e.
+          Fontos, hogy regisztrálni csak
+          <strong>@gmail.com</strong> végződésű email-címmel lehet.
+        </p>
+
         <ul class="guide-list">
-          <li>Ha korábban már regisztráltál, az app meg fog ismerni!</li>
-          <li><strong>Ha nem vagy még regisztrálva:</strong></li>
-          <li>Ki lesz írva az email címed fönt. Ellenőrizd! Ha nem egyezik, nyomj a kilépés gombra és jelentkezz át!</li>
-          <li>Írd be a választott, de lehetőleg teljes nevedet. (Ez lesz az oklevélen és a nyilvános listákban)</li>
-          <li>Kattints a REGISZTRÁLOK gombra.</li>
-          <li>Várj türelmesen, amíg a „Regisztráció folyamatban...” felirat el nem tűnik és látod a Scan - Rangsor -Saját felületet (fő képernyőt).</li>
+          <li>
+            Ha korábban már regisztráltál, az alkalmazás
+            felismer és betölti a saját adataidat.
+          </li>
+          <li>
+            Ha még nem vagy regisztrálva, ellenőrizd a képernyő
+            tetején megjelenő email-címet. Ha nem a saját címed,
+            jelentkezz ki, és válts a megfelelő Google-fiókra.
+          </li>
+          <li>
+            Írd be a választott, lehetőleg teljes nevedet.
+            Ez fog megjelenni az oklevélen és a nyilvános listákon.
+          </li>
+          <li>
+            Kattints a <strong>REGISZTRÁLOK</strong> gombra.
+          </li>
+          <li>
+            Várd meg, amíg a „Regisztráció folyamatban...”
+            felirat eltűnik, és megjelenik a Scan – Rangsor – Saját
+            felület.
+          </li>
         </ul>
-        <p>Regisztrációd öröklődik a következő kihívásra is, tehát nem kell újra és újra regisztrálnod. Amennyiben úgy döntesz végleg befejezed a versenyt és továbbiakban nem szeretnéd, hogy neved megjelenjen a ranglistában, levelezőlistán, <a href="regisztracio-felfuggesztese.html">ITT</a>, vagy <a href="mailto:everest2xteljesitmenytura@gmail.com">email-ben kérheted</a> a regisztrációd felfüggesztését, vagy törlését.</p>
+
+        <p>
+          A regisztrációd a következő kihívásokra is megmarad,
+          tehát nem kell minden szezonban újra regisztrálnod.
+        </p>
+
+        <p>
+          Ha végleg befejezed a részvételt, és nem szeretnéd,
+          hogy a neved megjelenjen a ranglistában, kérheted
+          a regisztrációd felfüggesztését vagy törlését:
+          <a href="regisztracio-felfuggesztese.html">
+            részletes tájékoztató
+          </a>,
+          vagy
+          <a href="mailto:everest2xteljesitmenytura@gmail.com">
+            emailben
+          </a>.
+        </p>
       </section>
 
       <section class="guide-section">
-        <h3><span class="step-number">4.</span> QR-kód beolvasása az ellenőrzőponton</h3>
-        <p><strong>Amikor eléred a kijelölt pontot:</strong></p>
-        <ol class="guide-list">
-          <li>Kattints a BEOLVASÁS INDÍTÁSA gombra.</li>
-          <li>Engedélyezd a kamerát és a helymeghatározást (GPS), ha a telefon kéri! (Első alkalommal fogja.)*</li>
-          <li>Irányítsd a kamerát a QR-kódra.</li>
-          <li>A képernyőn megjelenik a „Feldolgozás...” felirat. Ne zárd be az appot, amíg meg nem kapod a sikeres vagy sikertelen visszaigazolást!</li>
-          <BR>Az ellenőrzőpontok helye és további információk a <a href="gyik.html">GyIK</a> menüpontban.
-        </ol>
-      </section>
+        <h3>
+          <span class="step-number">4.</span>
+          Az alkalmazás használata és a beolvasás
+        </h3>
 
-      <section class="guide-section">
-        <h3><span class="step-number">5.</span> Statisztika és Rangsor</h3>
-        <p><strong>A menüsorban válthatsz a nézetek között:</strong></p>
+        <p>
+          Az alkalmazás fő felületén három nézet között válthatsz:
+        </p>
+
         <ul class="guide-list">
-          <li><strong>Scan:</strong> Itt tudod beolvasni a kódot.</li>
-          <li><strong>Rangsor:</strong> Megnézheted, ki hány szintméternél tart. (A lista 1-2 percenként frissül a háttérben).</li>
-          <li><strong>Saját:</strong> Itt látod a saját haladásodat, köridőidet, várható befejezést, stb... és a kihívás teljesítését követően innen töltheted le az okleveled is. (Az egyéni statisztika nem nyilvános, csak számodra látható.)</li>
+          <li>
+            <strong>Scan:</strong>
+            Itt tudod elindítani az ellenőrzőpontok beolvasását.
+          </li>
+          <li>
+            <strong>Rangsor:</strong>
+            Megnézheted, ki hány szintméternél tart.
+            A lista a háttérben 1–2 percenként frissül.
+          </li>
+          <li>
+            <strong>Saját:</strong>
+            Itt látod a saját haladásodat, köridőidet,
+            várható befejezésedet és a kihívás teljesítése
+            után az okleveled letöltésére szolgáló gombot.
+            Az egyéni statisztikád csak számodra látható.
+          </li>
+        </ul>
+
+        <div class="notice-block guide-note">
+          <p>
+            <strong>
+              A csúcsérintés rögzítéséhez nyisd meg a Scan nézetet,
+              indítsd el a beolvasást, majd olvasd be a csúcson
+              található ellenőrzőpont QR-kódját.
+            </strong>
+          </p>
+          <p>
+            Engedélyezd a kamera és a helymeghatározás használatát,
+            ha a telefon kéri, majd várd meg az alkalmazás
+            sikeres vagy sikertelen visszajelzését.
+          </p>
+        </div>
+
+        <p>
+          A teljesítés pontos menetét, az ellenőrzőpont helyét
+          és a startpontok opcionális használatát a
+          <a href="teljesitesi-utmutato.html">
+            Teljesítési útmutatóban
+          </a>
+          találod.
+        </p>
+      </section>
+
+      <section class="guide-section">
+        <h3>
+          💡 Hogy az alkalmazás mindig kéznél legyen,
+          tedd ki a kezdőképernyőre!
+        </h3>
+
+        <ul class="guide-list">
+          <li>
+            <strong>iPhone (Safari):</strong>
+            Koppints a középső Megosztás ikonra
+            (négyzet nyíllal), majd válaszd a
+            „Hozzáadás a főképernyőhöz” lehetőséget.
+          </li>
+          <li>
+            <strong>Android (Chrome):</strong>
+            Koppints a három pontra, majd válaszd a
+            „Telepítés” vagy „Hozzáadás a főképernyőhöz”
+            menüpontot.
+          </li>
+          <li>
+            <strong>Brave:</strong>
+            Koppints a három pontra, majd válaszd a
+            „Kezdőképernyőre” lehetőséget.
+            Egyes verziókban a „Telepítés és parancsikon” →
+            „Parancsikon létrehozása” útvonalon találod.
+          </li>
         </ul>
       </section>
 
       <section class="guide-section">
-        <h3>💡 Hogy az app mindig kéznél legyen, rakd ki a kezdőképernyőre:</h3>
-        <ul class="guide-list">
-          <li><strong>iPhone (Safari):</strong> Koppints a középső Megosztás ikonra (négyzet nyíllal), majd válaszd a „Hozzáadás a főképernyőhöz” lehetőséget.</li>
-          <li><strong>Android (Chrome):</strong> Koppints a három pontra, majd válaszd a „Telepítés” vagy „Hozzáadás a főképernyőhöz” menüpontot.</li>
-          <li><strong>Brave:</strong> Jobboldalt, lent, koppints a három pontra, majd válaszd: „Kezdőképernyőre” vagy újabb verziókbn: "Telepítés és parancsikon" -> "Parancsikon létrehozása".</li>
-        </ul>
-      </section>
+        <h3>ℹ️ Fontos technikai tudnivalók</h3>
 
-      <section class="guide-section">
-        <h3>ℹ️ Fontos tippek:</h3>
         <ul class="guide-list">
-          <li>Engedélyezd a böngészőnek a helymaghatározást! (Alkalmazás használatakor / pontos.)</li>
-          <li>Az Everest2X alkalmazásnak adj meg minden engedélyt amit kér!</li>
-          <li><strong>GPS:</strong> Győződj meg róla, hogy a helymeghatározás be van kapcsolva a telefonodon, különben a rendszer biztonsági okokból nem fogadja el a pontérintést.</li>
-          <li>Ha a beolvasásás gombra nem jön fel a Scanner ablak, akkor tiltja a böngésződ a felugró ablakot. Engedélyezd a popupokat ehhez az oldalhoz, különben nem tudsz beolvasni.</li>
-          <li><strong>Internet:</strong> Ha gyenge a térerő, várj pár másodpercet a kód beolvasása után. Ne aggódj, a scannelés pillanata lesz a logban, nem a visszajezés ideje.</li>
-          <li><strong>Teszteld még otthon a beolvasást!</strong> Bátran scannelj be bármilyen kódot próbából! Ha kiírja az alkalmazás, hogy „Hibás kód”, akkor beolvasott és jól működik a scannelés! Ez természetesen nem lesz érvényes pontérintés és bajt nem csinálsz vele. Ha telefonod nem tud beolvasni QR-kódot, <a href="egyeni-kod.html" >kérhetsz egyéni kódot</a>, amit az ellenőrzőponton beírsz a telefonodba.</li>
-          <li><strong>Segítség:</strong> Ha az app „elakadna”, egyszerűen frissítsd az oldalt a böngészőben. (Képernyő lehúzás működik.)</li>
-          <li>Az alkalmazást (pl. másik telefonra) megoszthatod az alkalmazásból is!</li>
+          <li>
+            <strong>Helymeghatározás:</strong>
+            Engedélyezd a böngészőnek a pontos helymeghatározást
+            az alkalmazás használatakor. A telefonon is legyen
+            bekapcsolva a GPS.
+          </li>
+          <li>
+            <strong>Engedélyek:</strong>
+            Az Everest2X alkalmazásnak add meg a működéséhez
+            szükséges engedélyeket.
+          </li>
+          <li>
+            <strong>Felugró ablakok:</strong>
+            Ha a BEOLVASÁS INDÍTÁSA gombra kattintva nem jelenik
+            meg a Scanner ablak, valószínűleg a böngésződ tiltja
+            a felugró ablakokat. Engedélyezd azokat ehhez az oldalhoz.
+          </li>
+          <li>
+            <strong>Internet:</strong>
+            A beolvasáshoz mobilinternet szükséges.
+            Ha gyenge a térerő, várj néhány másodpercet
+            a beolvasás után, és ne zárd be az alkalmazást,
+            amíg visszajelzést nem kapsz.
+          </li>
+          <li>
+            <strong>QR-kód tesztelése:</strong>
+            Otthon is kipróbálhatod a kamerás beolvasást.
+            Ha az alkalmazás „Hibás kód” üzenetet ad egy
+            tetszőleges QR-kódra, akkor a kamera és a beolvasás
+            működik. Ez nem számít érvényes csúcsérintésnek.
+          </li>
+          <li>
+            <strong>Egyéni kód:</strong>
+            Ha a telefonod nem tud QR-kódot beolvasni,
+            <a href="egyeni-kod.html">egyéni kódot kérhetsz</a>,
+            amelyet az ellenőrzőponton állva tudsz megadni.
+          </li>
+          <li>
+            <strong>Frissítés:</strong>
+            Ha az alkalmazás elakadna, frissítsd az oldalt
+            a böngészőben. A legújabb alkalmazásverzió
+            indításkor automatikusan betöltődik.
+          </li>
+          <li>
+            Az alkalmazást másik telefonon is használhatod,
+            illetve megoszthatod az alkalmazásból.
+          </li>
         </ul>
       </section>
 
       <div class="notice-block warning guide-note">
-        <p><strong>* Visszajelzések alapján: egyes iPhone készülékek nem tudják eltárolni az engedélyeket. Ezen készülékek minden alkalommal engedélyt kérnek a kamerahozzáféréshez és/vagy a helyadatokhoz. Ez nem alkalmazáshiba.</strong></p>
+        <p>
+          <strong>
+            iPhone készülékeknél előfordulhat, hogy a böngésző
+            nem tárolja el a kamera- és helymeghatározási
+            engedélyeket. Ilyenkor minden alkalommal újra
+            engedélyt kérhet. Ez nem alkalmazáshiba.
+          </strong>
+        </p>
       </div>
+
       <div class="content-action">
-        <a class="primary-button" href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec" target="_blank" rel="noopener">EVEREST2X WEBALKALMAZÁS MEGNYITÁSA <span aria-hidden="true">→</span></a>
+        <a
+          class="primary-button"
+          href="https://script.google.com/macros/s/AKfycbyMunUz2vjv7jXD5eN7_Dp-YJX5L7hJZQ86xdUUZEO1C6EWNqwHv3H3PyVnkf-pGx62KQ/exec"
+          target="_blank"
+          rel="noopener"
+        >
+          EVEREST2X WEBALKALMAZÁS MEGNYITÁSA
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
+
+      <div class="content-action">
+        <a class="primary-button" href="teljesitesi-utmutato.html">
+          TELJESÍTÉSI ÚTMUTATÓ
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
     </article>
+
     <div id="site-footer"></div>
   </main>
 
