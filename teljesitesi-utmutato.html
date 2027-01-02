@@ -1,0 +1,457 @@
+
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326">
+  <meta name="description" content="Lépésről lépésre bemutatjuk, hogyan teljesítheted az Everest2X kihívást a Nagy-Egeden.">
+  <title>Teljesítési útmutató – Everest2X</title>
+  <link rel="icon" href="images/logo/everest2x_logo.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .how-intro {
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .how-highlight {
+      margin: 1.5rem 0 2rem;
+      padding: 1.2rem 1.4rem;
+      border-left: 4px solid var(--accent, #f47b20);
+      border-radius: 0 12px 12px 0;
+      background: rgba(244,123,32,.09);
+    }
+
+    .how-highlight p {
+      margin: .35rem 0;
+    }
+
+    .how-steps {
+      display: grid;
+      gap: 1.1rem;
+      margin: 1.8rem 0;
+    }
+
+    .how-step {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .how-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(244,123,32,.13);
+      color: var(--accent, #f47b20);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .how-step h3 {
+      margin: 0 0 .65rem;
+    }
+
+    .how-step p {
+      margin: .45rem 0;
+      line-height: 1.7;
+    }
+
+    .how-step ul {
+      margin: .6rem 0;
+      padding-left: 1.3rem;
+    }
+
+    .how-step li {
+      margin-bottom: .45rem;
+      line-height: 1.65;
+    }
+
+    .how-optional {
+      display: inline-block;
+      margin-left: .4rem;
+      padding: .2rem .55rem;
+      border-radius: 6px;
+      background: rgba(255,255,255,.1);
+      font-size: .72rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .how-required {
+      display: inline-block;
+      margin-left: .4rem;
+      padding: .2rem .55rem;
+      border-radius: 6px;
+      background: rgba(244,123,32,.15);
+      color: var(--accent, #f47b20);
+      font-size: .72rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .how-section {
+      margin-top: 2.5rem;
+    }
+
+    .how-startpoints {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: .9rem;
+      margin: 1.2rem 0;
+    }
+
+    .how-startpoint {
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .how-startpoint strong {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--accent, #f47b20);
+    }
+
+    .how-startpoint p {
+      margin: .35rem 0;
+      line-height: 1.6;
+    }
+
+    .how-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: .7rem;
+      margin: 1.2rem 0;
+    }
+
+    .how-flow-item {
+      padding: .9rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,.055);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .how-flow-item strong {
+      display: block;
+      color: var(--accent, #f47b20);
+      margin-bottom: .3rem;
+    }
+
+    .how-flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent, #f47b20);
+      font-size: 1.3rem;
+    }
+
+    .how-small {
+      font-size: .92rem;
+      opacity: .85;
+    }
+
+    @media (max-width: 560px) {
+      .how-step {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: .7rem;
+        padding: .9rem;
+      }
+
+      .how-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+      }
+
+      .how-optional,
+      .how-required {
+        margin: .3rem 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+  <div id="site-menu"></div>
+
+  <main id="main" class="main-content content-page">
+
+    <div class="page-banner">
+      <div class="page-banner-content">
+        <p class="eyebrow"><span></span> ÍGY TELJESÍTSD A KIHÍVÁST</p>
+        <h1>TELJESÍTÉSI ÚTMUTATÓ</h1>
+        <p>Nem bonyolult. Elindulsz, felérsz, beolvasol. Ennyi az egész!</p>
+      </div>
+    </div>
+
+    <article class="content-panel">
+
+      <h2>🏔️ Hogyan teljesítsd az Everest2X kihívást?</h2>
+
+      <p class="lead how-intro">
+        A cél 63 sikeres csúcsérintés összegyűjtése a Nagy-Egeden,
+        egy szezon alatt. Minden alkalommal a hegy lábától indulva
+        fel kell jutnod a csúcsra, ahol az ellenőrzőpontnál
+        rögzítened kell az érintést.
+      </p>
+
+      <div class="how-highlight">
+        <p><strong>Fontos: a teljesítéshez kizárólag a csúcson történő sikeres beolvasás szükséges!</strong></p>
+        <p>A lentebb található startpontok használata nem kötelező.
+        Azok egy extra időmérési lehetőséget biztosítanak, de
+        kihagyásuk semmilyen hátránnyal nem jár a teljesítésedre nézve.</p>
+      </div>
+
+      <h2>Az 5 lépéses teljesítés</h2>
+
+      <div class="how-steps">
+
+        <section class="how-step">
+          <div class="how-number">1</div>
+          <div>
+            <h3>Készülj fel az indulásra</h3>
+            <p>
+              Regisztrálj az Everest2X alkalmazásban, és indulás előtt
+              ellenőrizd, hogy megfelelően működik-e a telefonodon.
+            </p>
+            <ul>
+              <li>Legyen feltöltve a telefonod!</li>
+              <li>Legyen bekapcsolva a GPS és a mobilinternet!</li>
+              <li>Legyen engedélyezve a kamera és a helymeghatározás!</li>
+            </ul>
+            <p>
+              Az alkalmazás használatához és a regisztrációhoz
+              segítséget az
+              <a href="alkalmazas.html">Alkalmazás letöltése és telepítése</a>
+              oldalon találsz.
+            </p>
+          </div>
+        </section>
+
+        <section class="how-step">
+          <div class="how-number">2</div>
+          <div>
+            <h3>Válaszd ki az indulási útvonalat</h3>
+            <p>
+              Több irányból is megközelítheted a Nagy-Eged csúcsát.
+              Indulhatsz például a tanösvény felől, a Sherpa út
+              kezdetétől vagy a régi borászati épülettől.
+            </p>
+            <p>
+              A kihívás szempontjából az a fontos, hogy a hegy lábától
+              indulva juss fel a csúcsra.
+            </p>
+            <p>
+              Nem kell minden alkalommal ugyanazt az útvonalat választanod.
+            </p>
+          </div>
+        </section>
+
+        <section class="how-step">
+          <div class="how-number">3</div>
+          <div>
+            <h3>Startpont beolvasása <span class="how-optional">OPCIONÁLIS</span></h3>
+            <p>
+              Ha szeretnéd mérni a felfelé és lefelé vezető szakaszok
+              idejét, indulás előtt olvasd be valamelyik startpont QR-kódját.
+            </p>
+            <p>
+              Három startpont közül választhatsz:
+            </p>
+
+            <div class="how-startpoints">
+              <div class="how-startpoint">
+                <strong>1. Tanösvény kezdete</strong>
+                <p>A tanösvény 1. állomásánál, a „Földtani érdekességek” információs tábla jobb felső sarkánál.</p>
+              </div>
+
+              <div class="how-startpoint">
+                <strong>2. Régi borászati épület</strong>
+                <p>A tanösvény végén, az aszfaltút és a tanösvény találkozásánál, az épület sarkánál.</p>
+              </div>
+
+              <div class="how-startpoint">
+                <strong>3. Csomós-tanya</strong>
+                <p>A parkolónál, a tanösvény 11-es pontjának információs táblájánál.</p>
+              </div>
+            </div>
+
+            <p>
+              <strong>Nem szeretnél startpontot használni?</strong>
+              Semmi gond! Egyszerűen indulj el a csúcs felé.
+              A csúcsérintésed ugyanúgy érvényes lesz.
+            </p>
+
+            <p class="how-small">
+              A részidőmérés működéséről bővebben a
+              <a href="reszidok.html">Pro tipp – részidők</a>
+              oldalon olvashatsz.
+            </p>
+          </div>
+        </section>
+
+        <section class="how-step">
+          <div class="how-number">4</div>
+          <div>
+            <h3>Érintsd meg a csúcsot! <span class="how-required">KÖTELEZŐ</span></h3>
+            <p>
+              Érkezz fel a Nagy-Eged csúcsára, és keresd meg az
+              <strong>Everest2X</strong> jelölésű ellenőrzőpontot.
+            </p>
+            <p>
+              Az ellenőrzőpont az adótorony kerítésének
+              kilátó felőli sarkán található.
+            </p>
+            <ul>
+              <li>Nyisd meg az Everest2X alkalmazást!</li>
+              <li>Indítsd el a beolvasást!</li>
+              <li>Olvasd be a QR-kódot!</li>
+              <li>Várd meg a sikeres visszajelzést!</li>
+            </ul>
+
+            <div class="how-highlight">
+              <p><strong>Ez a kihívás legfontosabb lépése.</strong></p>
+              <p>
+                A sikeres csúcsbeolvasás rögzíti az érintésedet
+                GPS-pozícióval és időbélyeggel. Ezzel 281 méter
+                szintemelkedést gyűjtesz.
+              </p>
+            </div>
+
+            <p>
+              Ha a telefonod nem tudja beolvasni a QR-kódot,
+              <a href="egyeni-kod.html">egyéni kódot is kérhetsz</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="how-step">
+          <div class="how-number">5</div>
+          <div>
+            <h3>Élvezd a teljesítményedet!</h3>
+            <p>
+              A sikeres beolvasás után az alkalmazás rögzíti
+              a csúcsérintésedet, és frissíti a statisztikádat.
+            </p>
+            <ul>
+              <li>A <strong>Saját</strong> oldalon követheted a haladásodat.</li>
+              <li>A <strong>Rangsorban</strong> láthatod a többi résztvevő eredményét.</li>
+              <li>Minden újabb sikeres csúcsérintéssel közelebb kerülsz a célhoz.</li>
+            </ul>
+            <p>
+              Ezután már csak rajtad múlik, mikor indulsz újra!
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+      <section class="how-section">
+        <h2>Hogyan működik a részidőmérés?</h2>
+
+        <p>
+          Ha a startpontnál is beolvasod a QR-kódot, az alkalmazás
+          a csúcsérintés mellett a felfelé és lefelé vezető szakaszok
+          idejét is képes mérni.
+        </p>
+
+        <div class="how-flow">
+          <div class="how-flow-item">
+            <strong>Startpont</strong>
+            Indulás beolvasása
+          </div>
+          <div class="how-flow-item">
+            <div class="how-flow-arrow">↓</div>
+            <strong>Csúcs</strong>
+            Érintés rögzítése
+          </div>
+          <div class="how-flow-item">
+            <div class="how-flow-arrow">↓</div>
+            <strong>Startpont</strong>
+            Kör lezárása
+          </div>
+        </div>
+
+        <div class="how-highlight">
+          <p><strong>A startpont használata továbbra sem kötelező!</strong></p>
+          <p>
+            Ha csak a csúcson olvasol be, az érintésed teljes értékűen
+            beszámít a kihívásba. A részidőmérés egy kiegészítő funkció,
+            nem a teljesítés feltétele.
+          </p>
+        </div>
+
+        <p>
+          <a href="reszidok.html">Részletes leírás a részidőmérésről →</a>
+        </p>
+      </section>
+
+      <section class="how-section">
+        <h2>📍 Hol találom a csúcson az ellenőrzőpontot?</h2>
+
+        <p>
+          Az Everest2X ellenőrzőpont az adótorony kerítésének
+          kilátó felőli sarkánál található.
+          Keresd az <strong>Everest2X</strong> feliratot!
+        </p>
+
+        <p>
+          <a href="https://share.google/z5J54RpL2nO7PIjV2"
+             target="_blank" rel="noopener noreferrer">
+            📍 Ellenőrzőpont megnyitása a térképen
+          </a>
+        </p>
+
+        <p class="how-small">
+          Koordináták: 47.9203287, 20.4057677
+        </p>
+
+        <p>
+          Ha bizonytalan vagy az ellenőrzőpont helyét illetően,
+          nézd meg a <a href="gyik.html">Gyakran ismételt kérdések</a>
+          oldalt is.
+        </p>
+      </section>
+
+      <section class="how-section">
+        <h2>⚠️ Néhány fontos tudnivaló</h2>
+
+        <ul>
+          <li>A sikeres csúcsérintéshez működő GPS és mobilinternet szükséges.</li>
+          <li>A beolvasás után mindig várd meg az alkalmazás visszajelzését!</li>
+          <li>Ha technikai hiba miatt nem sikerül a beolvasás, az utólagos igazolás feltételeiről a <a href="turaleiras.html">Túraleírásban</a> olvashatsz.</li>
+          <li>Érdemes a megtett útvonalról GPX vagy FIT tracket is készíteni.</li>
+          <li>A Nagy-Egeden nincs ivóvízvételi lehetőség, mosdó vagy büfé. Gondoskodj elegendő folyadékról és megfelelő felszerelésről!</li>
+        </ul>
+      </section>
+
+      <div class="content-action">
+        <a class="primary-button" href="alkalmazas.html">
+          ALKALMAZÁS LETÖLTÉSE ÉS REGISZTRÁCIÓ
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </article>
+
+    <div id="site-footer"></div>
+  </main>
+
+  <script src="js/menu.js"></script>
+  <script src="js/footer.js"></script>
+</body>
+</html>
