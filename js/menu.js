@@ -8,6 +8,7 @@
   const links = [
     ["index.html", "⌂", "Kezdőlap", "VISSZA A KEZDŐLAPRA"],
     ["turaleiras.html", "⌁", "Túraleírás", "ISMERD MEG"],
+    ["teljesitesi-utmutato.html", "➤", "Teljesítési útmutató", "ÍGY TELJESÍTSD"],
     ["alkalmazas.html", "▣", "Alkalmazás letöltése/telepítése<br>Regisztráció", "KÉSZÜLJ FEL"],
     ["rendszerkovetelmeny.html", "⚙", "Rendszerkövetelmény", "TECHNIKAI TUDNIVALÓK"],
     ["oklevel.html", "▤", "Oklevélnyomtatás", "EMLÉK"],
